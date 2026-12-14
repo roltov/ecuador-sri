@@ -24,7 +24,7 @@ Cargando no se muestra: la lectura es local e inmediata en archivos de tamaño n
 
 ## Accesibilidad (objetivo WCAG 2.2 AA)
 
-Comprobado el 14 de diciembre de 2026 en tema claro: contraste de los textos, controles de al menos 44 px, sin
+Comprobado el 14 de diciembre de 2026 en tema claro y oscuro: contraste de los textos, controles de al menos 44 px, sin
 desplazamiento horizontal a 360 px. Además: enlace para saltar al contenido, foco visible, etiquetas, resultados
 anunciados, movimiento reducido y estados que no dependen solo del color. Atajo: `Alt+A` para elegir archivo.
 
