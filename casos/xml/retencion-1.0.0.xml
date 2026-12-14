@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<comprobanteRetencion id="comprobante" version="1.0.0">
+  <infoTributaria>
+    <ambiente>1</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA</razonSocial>
+    <nombreComercial>TIENDA FICTICIA</nombreComercial>
+    <ruc>1790000001001</ruc>
+    <claveAcceso>1501202607179000000100110010010000000061234567817</claveAcceso>
+    <codDoc>07</codDoc>
+    <estab>001</estab>
+    <ptoEmi>001</ptoEmi>
+    <secuencial>000000006</secuencial>
+    <dirMatriz>Calle Inventada 123</dirMatriz>
+  </infoTributaria>
+  <infoCompRetencion>
+    <fechaEmision>15/01/2026</fechaEmision>
+    <tipoIdentificacionSujetoRetenido>04</tipoIdentificacionSujetoRetenido>
+    <razonSocialSujetoRetenido>PROVEEDOR FICTICIO S.A.</razonSocialSujetoRetenido>
+    <identificacionSujetoRetenido>1790000001001</identificacionSujetoRetenido>
+    <periodoFiscal>01/2026</periodoFiscal>
+  </infoCompRetencion>
+  <impuestos><impuesto><codigo>1</codigo><codigoRetencion>312</codigoRetencion><baseImponible>100.00</baseImponible><porcentajeRetener>1.75</porcentajeRetener><valorRetenido>1.75</valorRetenido><codDocSustento>01</codDocSustento><numDocSustento>001001000000001</numDocSustento><fechaEmisionDocSustento>15/01/2026</fechaEmisionDocSustento></impuesto></impuestos>
+</comprobanteRetencion>

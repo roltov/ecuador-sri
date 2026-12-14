@@ -1,0 +1,449 @@
+[
+  {
+    "id": "factura",
+    "archivo": "xml/factura.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "01",
+      "numero": "001-001-000000001",
+      "fechaEmision": "2026-01-15",
+      "claveAcceso": "1501202601179000000100110010010000000011234567811",
+      "emisor": {
+        "ruc": "1790000001001",
+        "razonSocial": "EMPRESA FICTICIA DE PRUEBA & CIA"
+      },
+      "receptor": {
+        "tipoIdentificacion": "05",
+        "identificacion": "1700000001"
+      },
+      "totales": {
+        "sinImpuestosCentavos": 2000,
+        "totalCentavos": 2300,
+        "impuestos": [
+          {
+            "codigo": "2",
+            "codigoPorcentaje": "4",
+            "baseCentavos": 2000,
+            "valorCentavos": 300
+          }
+        ]
+      },
+      "lineas": [
+        {
+          "codigo": "P-001",
+          "cantidad": "4.000000",
+          "precioUnitario": "5.000000",
+          "totalSinImpuestosCentavos": 2000
+        }
+      ],
+      "pagos": [
+        {
+          "formaPago": "01",
+          "totalCentavos": 2300
+        }
+      ],
+      "infoAdicional": [
+        {
+          "nombre": "Email",
+          "valor": "cliente@ejemplo.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "factura-autorizada",
+    "archivo": "xml/factura-autorizada.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "01",
+      "numero": "001-001-000000001",
+      "fechaEmision": "2026-01-15",
+      "claveAcceso": "1501202601179000000100110010010000000011234567811",
+      "emisor": {
+        "ruc": "1790000001001",
+        "razonSocial": "EMPRESA FICTICIA DE PRUEBA & CIA"
+      },
+      "receptor": {
+        "tipoIdentificacion": "05",
+        "identificacion": "1700000001"
+      },
+      "totales": {
+        "sinImpuestosCentavos": 2000,
+        "totalCentavos": 2300,
+        "impuestos": [
+          {
+            "codigo": "2",
+            "codigoPorcentaje": "4",
+            "baseCentavos": 2000,
+            "valorCentavos": 300
+          }
+        ]
+      },
+      "lineas": [
+        {
+          "codigo": "P-001",
+          "cantidad": "4.000000",
+          "precioUnitario": "5.000000",
+          "totalSinImpuestosCentavos": 2000
+        }
+      ],
+      "pagos": [
+        {
+          "formaPago": "01",
+          "totalCentavos": 2300
+        }
+      ],
+      "infoAdicional": [
+        {
+          "nombre": "Email",
+          "valor": "cliente@ejemplo.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "factura-respuesta-soap",
+    "archivo": "xml/factura-respuesta-soap.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "01",
+      "numero": "001-001-000000001",
+      "fechaEmision": "2026-01-15",
+      "claveAcceso": "1501202601179000000100110010010000000011234567811",
+      "emisor": {
+        "ruc": "1790000001001",
+        "razonSocial": "EMPRESA FICTICIA DE PRUEBA & CIA"
+      },
+      "receptor": {
+        "tipoIdentificacion": "05",
+        "identificacion": "1700000001"
+      },
+      "totales": {
+        "sinImpuestosCentavos": 2000,
+        "totalCentavos": 2300,
+        "impuestos": [
+          {
+            "codigo": "2",
+            "codigoPorcentaje": "4",
+            "baseCentavos": 2000,
+            "valorCentavos": 300
+          }
+        ]
+      },
+      "lineas": [
+        {
+          "codigo": "P-001",
+          "cantidad": "4.000000",
+          "precioUnitario": "5.000000",
+          "totalSinImpuestosCentavos": 2000
+        }
+      ],
+      "pagos": [
+        {
+          "formaPago": "01",
+          "totalCentavos": 2300
+        }
+      ],
+      "infoAdicional": [
+        {
+          "nombre": "Email",
+          "valor": "cliente@ejemplo.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "factura-no-autorizada",
+    "archivo": "xml/factura-no-autorizada.xml",
+    "valido": false,
+    "errores": [
+      "COMPROBANTE_NO_AUTORIZADO"
+    ],
+    "avisos": [
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "01",
+      "numero": "001-001-000000001",
+      "fechaEmision": "2026-01-15",
+      "claveAcceso": "1501202601179000000100110010010000000011234567811",
+      "emisor": {
+        "ruc": "1790000001001",
+        "razonSocial": "EMPRESA FICTICIA DE PRUEBA & CIA"
+      },
+      "receptor": {
+        "tipoIdentificacion": "05",
+        "identificacion": "1700000001"
+      },
+      "totales": {
+        "sinImpuestosCentavos": 2000,
+        "totalCentavos": 2300,
+        "impuestos": [
+          {
+            "codigo": "2",
+            "codigoPorcentaje": "4",
+            "baseCentavos": 2000,
+            "valorCentavos": 300
+          }
+        ]
+      },
+      "lineas": [
+        {
+          "codigo": "P-001",
+          "cantidad": "4.000000",
+          "precioUnitario": "5.000000",
+          "totalSinImpuestosCentavos": 2000
+        }
+      ],
+      "pagos": [
+        {
+          "formaPago": "01",
+          "totalCentavos": 2300
+        }
+      ],
+      "infoAdicional": [
+        {
+          "nombre": "Email",
+          "valor": "cliente@ejemplo.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nota-credito",
+    "archivo": "xml/nota-credito.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "04",
+      "motivoModificacion": "Devolución",
+      "totales": {
+        "totalCentavos": 575
+      },
+      "documentoModificado": {
+        "tipo": "01",
+        "numero": "001-001-000000001",
+        "fecha": "2026-01-15"
+      },
+      "lineas": [
+        {
+          "codigo": "P-001"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nota-debito",
+    "archivo": "xml/nota-debito.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "05",
+      "totales": {
+        "totalCentavos": 1150
+      },
+      "motivos": [
+        {
+          "razon": "Interés por mora",
+          "valorCentavos": 1000
+        }
+      ],
+      "pagos": [
+        {
+          "formaPago": "20",
+          "plazo": "30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "liquidacion-compra",
+    "archivo": "xml/liquidacion-compra.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "03",
+      "receptor": {
+        "identificacion": "1700000001"
+      },
+      "totales": {
+        "totalCentavos": 1150
+      }
+    }
+  },
+  {
+    "id": "guia-remision",
+    "archivo": "xml/guia-remision.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "06",
+      "guia": {
+        "placa": "ABC1234",
+        "fechaFin": "2026-01-16",
+        "destinatarios": [
+          {
+            "identificacion": "1700000001",
+            "lineas": [
+              {
+                "codigo": "P-001",
+                "cantidad": "4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "retencion-1.0.0",
+    "archivo": "xml/retencion-1.0.0.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "07",
+      "periodoFiscal": "01/2026",
+      "retenciones": [
+        {
+          "impuesto": "1",
+          "codigoRetencion": "312",
+          "baseCentavos": 10000,
+          "porcentaje": "1.75",
+          "valorCentavos": 175,
+          "documento": {
+            "numero": "001001000000001"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "retencion-2.0.0",
+    "archivo": "xml/retencion-2.0.0.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ],
+    "comprobante": {
+      "tipo": "07",
+      "retenciones": [
+        {
+          "impuesto": "2",
+          "porcentaje": "30",
+          "valorCentavos": 450,
+          "documento": {
+            "tipo": "01",
+            "numero": "001001000000001",
+            "fecha": "2026-01-15"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "clave-no-coincide",
+    "archivo": "xml/clave-no-coincide.xml",
+    "valido": false,
+    "errores": [
+      "COMPROBANTE_CLAVE_NO_COINCIDE"
+    ],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ]
+  },
+  {
+    "id": "sin-total",
+    "archivo": "xml/sin-total.xml",
+    "valido": false,
+    "errores": [
+      "COMPROBANTE_FALTA_CAMPO"
+    ],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS"
+    ]
+  },
+  {
+    "id": "totales-no-cuadran",
+    "archivo": "xml/totales-no-cuadran.xml",
+    "valido": true,
+    "errores": [],
+    "avisos": [
+      "COMPROBANTE_SIN_AUTORIZACION",
+      "COMPROBANTE_AMBIENTE_PRUEBAS",
+      "COMPROBANTE_TOTALES"
+    ]
+  },
+  {
+    "id": "ampersand",
+    "archivo": "xml/ampersand.xml",
+    "valido": false,
+    "errores": [
+      "XML_AMPERSAND"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "cortado",
+    "archivo": "xml/cortado.xml",
+    "valido": false,
+    "errores": [
+      "XML_INCOMPLETO"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "doctype",
+    "archivo": "xml/doctype.xml",
+    "valido": false,
+    "errores": [
+      "XML_DOCTYPE"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "otro",
+    "archivo": "xml/otro.xml",
+    "valido": false,
+    "errores": [
+      "COMPROBANTE_NO_RECONOCIDO"
+    ],
+    "avisos": []
+  }
+]

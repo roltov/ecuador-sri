@@ -1,0 +1,50 @@
+{
+  "name": "ecuador-sri",
+  "version": "0.1.0",
+  "description": "Cédula, RUC, clave de acceso y lectura de XML de comprobantes electrónicos del SRI (Ecuador), sin dependencias",
+  "license": "MIT",
+  "author": "Roltov Group <contact@roltov.com> (https://roltov.com)",
+  "homepage": "https://roltov.github.io/ecuador-sri/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roltov/ecuador-sri.git"
+  },
+  "bugs": {
+    "url": "https://github.com/roltov/ecuador-sri/issues"
+  },
+  "keywords": [
+    "ecuador",
+    "sri",
+    "ruc",
+    "cedula",
+    "clave-de-acceso",
+    "comprobantes",
+    "xml"
+  ],
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "casos",
+    "docs/guias"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "demo": "npm run build && node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

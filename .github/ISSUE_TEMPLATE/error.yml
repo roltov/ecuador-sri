@@ -1,0 +1,24 @@
+name: Error
+description: Algo de la librería o del visor no funciona como debe
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**No pegue comprobantes, cédulas ni RUC reales.** Use datos inventados."
+  - type: textarea
+    attributes:
+      label: Qué hizo y qué pasó
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Qué esperaba
+  - type: input
+    attributes:
+      label: Versión, navegador o Node
+  - type: checkboxes
+    attributes:
+      label: Privacidad
+      options:
+        - label: No incluí datos reales
+          required: true

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<factura id="comprobante" version="1.1.0">
+  <infoTributaria>
+    <ambiente>1</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA</razonSocial>
+    <nombreComercial>TIENDA FICTICIA</nombreComercial>
+    <ruc>1790000001001</ruc>
+    <claveAcceso>1501202601179000000100110010010000000011234567811</claveAcceso>
+    <codDoc>01</codDoc>
+    <estab>001</estab>
+    <ptoEmi>001</ptoEmi>
+    <secuencial>000000001</secuencial>
+    <dirMatriz>Calle Inventada 123</dirMatriz>
+  </infoTributaria>
+  <infoFactura>
+    <fechaEmision>15/01/2026</fechaEmision>
+    <tipoIdentificacionComprador>05</tipoIdentificacionComprador>
+    <razonSocialComprador>CLIENTE FICTICIO</razonSocialComprador>
+    <identificacionComprador>1700000001</identificacionComprador>
+    <totalSinImpuestos>20.00</totalSinImpuestos>
+    <totalDescuento>0.00</totalDescuento>
+    <totalConImpuestos><totalImpuesto><codigo>2</codigo><codigoPorcentaje>4</codigoPorcentaje><baseImponible>20.00</baseImponible><valor>3.00</valor></totalImpuesto></totalConImpuestos>
+    <propina>0.00</propina>
+    <importeTotal>23.00</importeTotal>
+    <moneda>DOLAR</moneda>
+    <pagos><pago><formaPago>01</formaPago><total>23.00</total></pago></pagos>
+  </infoFactura>
+  <detalles>
+    <detalle>
+      <codigoPrincipal>P-001</codigoPrincipal>
+      <descripcion>Producto de ejemplo</descripcion>
+      <cantidad>4.000000</cantidad>
+      <precioUnitario>5.000000</precioUnitario>
+      <descuento>0.00</descuento>
+      <precioTotalSinImpuesto>20.00</precioTotalSinImpuesto>
+      <impuestos><impuesto><codigo>2</codigo><codigoPorcentaje>4</codigoPorcentaje><tarifa>15</tarifa><baseImponible>20.00</baseImponible><valor>3.00</valor></impuesto></impuestos>
+    </detalle>
+  </detalles>
+  <infoAdicional>
+    <campoAdicional nombre="Email">cliente@ejemplo.invalid</campoAdicional>
+  </infoAdicional>
+</factura>

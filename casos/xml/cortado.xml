@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<factura id="comprobante" version="1.1.0">
+  <infoTributaria>
+    <ambiente>1</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA</razonSocial>
+    <nombreComercial>TIENDA FICTICIA</nombreComercial>
+    <ruc>1790000001001</ruc>
+    <claveAcceso>1501202601179000000100110010010000000011234567811</claveAcceso>
+    <codDoc>01</codDoc>
+    <estab>001</estab>
+    <ptoEmi>001</ptoEmi>
+    <secuencial>000000001</secuencial>
+    <dirMatriz>Calle Inventada 123</dirMatriz>
+  </infoTributaria>
+  <infoFactura>
+    <fechaEmision>15/01/2026</fechaEmision>
+    <tipoIdentificacionComprador>05</tipoIdentificacionComprador>
+    <razonSocialComprador>CLIENTE FICTICIO</razonSocialComprador>
+    <identificacionComprador>1700000001</identificacionComprador>
+    <totalSinImpuestos>20.00</totalSinImpuestos>
+    <totalDescuento>0.00</totalDescuento>
+    <totalConImpuestos><totalImpuesto><codigo>2

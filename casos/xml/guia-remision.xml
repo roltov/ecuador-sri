@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<guiaRemision id="comprobante" version="1.1.0">
+  <infoTributaria>
+    <ambiente>1</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA</razonSocial>
+    <nombreComercial>TIENDA FICTICIA</nombreComercial>
+    <ruc>1790000001001</ruc>
+    <claveAcceso>1501202606179000000100110010010000000051234567815</claveAcceso>
+    <codDoc>06</codDoc>
+    <estab>001</estab>
+    <ptoEmi>001</ptoEmi>
+    <secuencial>000000005</secuencial>
+    <dirMatriz>Calle Inventada 123</dirMatriz>
+  </infoTributaria>
+  <infoGuiaRemision>
+    <dirPartida>Bodega ficticia</dirPartida>
+    <razonSocialTransportista>TRANSPORTISTA FICTICIO</razonSocialTransportista>
+    <tipoIdentificacionTransportista>05</tipoIdentificacionTransportista>
+    <rucTransportista>1700000001</rucTransportista>
+    <fechaIniTransporte>15/01/2026</fechaIniTransporte>
+    <fechaFinTransporte>16/01/2026</fechaFinTransporte>
+    <placa>ABC1234</placa>
+  </infoGuiaRemision>
+  <destinatarios><destinatario>
+    <identificacionDestinatario>1700000001</identificacionDestinatario>
+    <razonSocialDestinatario>DESTINATARIO FICTICIO</razonSocialDestinatario>
+    <dirDestinatario>Avenida Inventada 456</dirDestinatario>
+    <motivoTraslado>Venta</motivoTraslado>
+    <detalles><detalle><codigoInterno>P-001</codigoInterno><descripcion>Producto de ejemplo</descripcion><cantidad>4</cantidad></detalle></detalles>
+  </destinatario></destinatarios>
+</guiaRemision>

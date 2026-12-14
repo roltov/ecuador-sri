@@ -1,0 +1,136 @@
+{
+  "digito": [
+    {
+      "id": "ejemplo-ficha-tecnica",
+      "cadena": "41261533",
+      "digito": 6
+    }
+  ],
+  "casos": [
+    {
+      "id": "ejemplo-autorizado-de-la-ficha",
+      "entrada": "0503201201176001321000110010030009900641234567814",
+      "valido": true,
+      "errores": [],
+      "avisos": []
+    },
+    {
+      "id": "ejemplo-no-autorizado-de-la-ficha",
+      "entrada": "1302201201176001321000120010030000050431234567814",
+      "valido": true,
+      "errores": [],
+      "avisos": []
+    },
+    {
+      "id": "valida",
+      "entrada": "1501202601179000000100110010010000000011234567811",
+      "valido": true,
+      "errores": [],
+      "avisos": []
+    },
+    {
+      "id": "nota-de-credito-produccion",
+      "entrada": "1501202604179000000100120010010000000021234567814",
+      "valido": true,
+      "errores": [],
+      "avisos": []
+    },
+    {
+      "id": "verificador-mal",
+      "entrada": "1501202601179000000100110010010000000011234567812",
+      "valido": false,
+      "errores": [
+        "CLAVE_DIGITO_VERIFICADOR"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "corta",
+      "entrada": "150120260117900000010011001001000000001123456781",
+      "valido": false,
+      "errores": [
+        "CLAVE_LONGITUD"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "con-espacio",
+      "entrada": "1501202601 179000000100110010010000000011234567811",
+      "valido": false,
+      "errores": [
+        "CLAVE_CARACTERES"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "vacia",
+      "entrada": "",
+      "valido": false,
+      "errores": [
+        "CLAVE_VACIA"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "fecha-31-febrero",
+      "entrada": "3102202601179000000100110010010000000011234567817",
+      "valido": false,
+      "errores": [
+        "CLAVE_FECHA"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "tipo-02",
+      "entrada": "1501202602179000000100110010010000000011234567818",
+      "valido": false,
+      "errores": [
+        "CLAVE_TIPO_COMPROBANTE"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "ambiente-3",
+      "entrada": "1501202601179000000100130010010000000011234567818",
+      "valido": false,
+      "errores": [
+        "CLAVE_AMBIENTE"
+      ],
+      "avisos": []
+    },
+    {
+      "id": "emision-2",
+      "entrada": "1501202601179000000100110010010000000011234567821",
+      "valido": true,
+      "errores": [],
+      "avisos": [
+        "CLAVE_TIPO_EMISION"
+      ]
+    },
+    {
+      "id": "ruc-sin-modulo11",
+      "entrada": "1501202601179000000200110010010000000011234567816",
+      "valido": true,
+      "errores": [],
+      "avisos": [
+        "RUC_DIGITO_VERIFICADOR"
+      ]
+    }
+  ],
+  "generacion": [
+    {
+      "id": "factura",
+      "datos": {
+        "fechaEmision": "2026-01-15",
+        "tipoComprobante": "01",
+        "ruc": "1790000001001",
+        "ambiente": "1",
+        "establecimiento": "001",
+        "puntoEmision": "001",
+        "secuencial": "1",
+        "codigoNumerico": "12345678"
+      },
+      "claveAcceso": "1501202601179000000100110010010000000011234567811"
+    }
+  ]
+}

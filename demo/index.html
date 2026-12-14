@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FrWgE0GI/9RNFJbDPO9FsOOj2kPV+qvb0BBeYb9lLvc='; style-src 'sha256-iY/G35jIcLNzzKNXEp3MzbH5wiCPFm0B0z4e9pAmtqA='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Abra un XML del SRI o revise una cédula, un RUC o una clave de acceso. Todo ocurre en su navegador, sin subir nada.">
+<meta name="color-scheme" content="light dark">
+<title>Visor de comprobantes del SRI | Roltov Group</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2309090B'/%3E%3Crect x='12' y='14' width='26' height='10' rx='3' fill='%239E2A2B'/%3E%3Crect x='20' y='28' width='32' height='10' rx='3' fill='%239E2A2B'/%3E%3Crect x='12' y='42' width='18' height='10' rx='3' fill='%23FAFAFA'/%3E%3C/svg%3E">
+<style>
+/* Identidad Roltov Group: carbón, carmesí y vino. */
+:root {
+  color-scheme: light dark;
+  --carbon: #09090b; --carmesi: #9e2a2b; --vino: #4c0519;
+  --fondo: #f6f4f1; --superficie: #ffffff; --superficie-2: #efece8; --borde: #dedad5; --borde-fuerte: #807a74;
+  --texto: #3b3734; --fuerte: #121011; --apagado: #645e59; --enlace: #8a2223;
+  --bien: #14703a; --bien-fondo: #e0f3e7; --ojo: #6f4a00; --ojo-fondo: #fff2cc; --mal: #a11d1d; --mal-fondo: #fbe5e5;
+  --foco: #b86a00; --r: 10px;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #09090b; --superficie: #111113; --superficie-2: #1a1a1d; --borde: #2a2a2f; --borde-fuerte: #6e6e77;
+    --texto: #d4d4d8; --fuerte: #fafafa; --apagado: #a1a1aa; --enlace: #ff9a9b;
+    --bien: #7ddca5; --bien-fondo: #10291b; --ojo: #f0c466; --ojo-fondo: #2c220b; --mal: #ff9da0; --mal-fondo: #331214; --foco: #ffb454;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 1rem/1.6 var(--sans); }
+h1, h2, h3 { color: var(--fuerte); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; margin-top: 1.25rem; }
+p { margin: 0 0 0.5rem; }
+a { color: var(--enlace); text-underline-offset: 3px; }
+.ancho { width: min(100% - 2rem, 58rem); margin: 0 auto; }
+.saltar { position: absolute; left: 0.5rem; top: -5rem; background: #fff; color: #000; padding: 0.6rem 1rem; border-radius: var(--r); z-index: 10; }
+.saltar:focus { top: 0.5rem; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+header { background: var(--carbon); color: #fafafa; }
+header .ancho { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; min-height: 3.75rem; }
+.marca { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+.marca svg { width: 28px; height: 31px; }
+header a { color: #fafafa; display: inline-flex; align-items: center; min-height: 44px; }
+
+.portada { background: var(--vino); color: #fff; padding: 2.5rem 0 2.25rem; }
+.portada h1 { color: #fff; font-size: clamp(2.1rem, 7.5vw, 4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: 1rem; text-wrap: balance; }
+.portada p { max-width: 36rem; font-size: 1.1rem; }
+.sellos { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.sellos li { border: 1px solid rgb(255 255 255 / 0.55); border-radius: 999px; padding: 0.2rem 0.8rem; font: 600 0.8rem/1.6 var(--mono); }
+.ladrillos { height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18'%3E%3Cg fill='%239E2A2B'%3E%3Crect width='44' height='8' rx='2'/%3E%3Crect x='76' width='20' height='8' rx='2'/%3E%3Crect x='18' y='10' width='54' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%234C0519'%3E%3Crect x='48' width='24' height='8' rx='2'/%3E%3Crect x='76' y='10' width='20' height='8' rx='2'/%3E%3Crect y='10' width='14' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E") repeat-x; }
+
+main { padding: 1.25rem 0 2.5rem; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r); padding: 1.25rem; margin-bottom: 1.25rem; }
+.suave { color: var(--apagado); font-size: 0.9rem; }
+#soltar { border: 2px dashed var(--borde-fuerte); border-radius: var(--r); padding: 1.75rem 1rem; text-align: center; }
+#soltar.encima { border-color: var(--carmesi); background: var(--superficie-2); }
+button, input[type=text] { font: inherit; min-height: 2.75rem; border-radius: var(--r); border: 1px solid var(--borde-fuerte); background: var(--superficie); color: var(--fuerte); padding: 0 1rem; }
+button { cursor: pointer; font-weight: 600; }
+button:hover { background: var(--superficie-2); }
+button.principal { background: var(--carmesi); border-color: var(--carmesi); color: #fff; }
+button.principal:hover { background: var(--vino); border-color: var(--vino); }
+input[type=text] { width: 100%; margin-top: 0.25rem; font-family: var(--mono); background: var(--superficie-2); }
+label { font-weight: 600; color: var(--fuerte); }
+kbd { font: 600 0.72rem var(--mono); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.3rem; margin-left: 0.4rem; }
+@media (hover: none) { kbd { display: none; } }
+.botones { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 0.75rem; }
+.ejemplos { margin-top: 1rem; }
+.ejemplos .botones { justify-content: flex-start; margin-top: 0.35rem; }
+
+.estado { display: block; font-weight: 700; padding: 0.65rem 0.9rem; border-radius: var(--r); border-left: 6px solid currentColor; }
+.estado.bien { color: var(--bien); background: var(--bien-fondo); }
+.estado.ojo { color: var(--ojo); background: var(--ojo-fondo); }
+.estado.mal { color: var(--mal); background: var(--mal-fondo); }
+h3.mal { color: var(--mal); }
+h3.ojo { color: var(--ojo); }
+ul.problemas { padding-left: 1.2rem; margin: 0.25rem 0; }
+dl { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: 0.2rem 0.9rem; margin: 0; }
+dt { color: var(--apagado); }
+dd { margin: 0; color: var(--fuerte); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { color: var(--fuerte); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total dd:last-of-type { font-size: 1.35rem; font-weight: 800; }
+#resultado-numero:not(:empty) { margin-top: 0.9rem; }
+
+footer { border-top: 1px solid var(--borde); padding: 1.25rem 0 2rem; font-size: 0.9rem; color: var(--apagado); }
+footer a { display: inline-block; padding: 0.35rem 0; margin-right: 1rem; }
+
+@media print { header, .portada, .ladrillos, .entrada, footer { display: none; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+<div class="ancho">
+<span class="marca">
+<svg viewBox="45 33 136 150" aria-hidden="true"><g transform="rotate(-6 120 110)"><rect x="74" y="40" width="44" height="26" rx="6" fill="#9E2A2B"/><rect x="128" y="40" width="26" height="26" rx="6" fill="#4C0519"/><rect x="52" y="76" width="32" height="26" rx="6" fill="#9E2A2B"/><rect x="94" y="76" width="68" height="26" rx="6" fill="#9E2A2B"/><rect x="68" y="112" width="54" height="26" rx="6" fill="#9E2A2B"/><rect x="132" y="112" width="38" height="26" rx="6" fill="#FAFAFA"/><rect x="86" y="150" width="30" height="26" rx="6" fill="#4C0519"/><rect x="126" y="150" width="44" height="26" rx="6" fill="#9E2A2B"/></g></svg>
+Roltov Group
+</span>
+<a href="https://github.com/roltov/ecuador-sri" rel="noopener noreferrer">Código y documentación</a>
+</div>
+</header>
+
+<div class="portada">
+<div class="ancho">
+<h1>Sus comprobantes del SRI, legibles.</h1>
+<p>Abra un XML y vea quién emitió, qué compró y cuánto pagó. Si algo está mal, le decimos por qué.</p>
+<ul class="sellos">
+<li>Sin subir archivos</li>
+<li>Sin registro</li>
+<li>Sin cookies</li>
+<li>Código abierto</li>
+</ul>
+</div>
+</div>
+<div class="ladrillos" aria-hidden="true"></div>
+
+<main id="contenido" class="ancho" tabindex="-1">
+<noscript><p class="tarjeta">Este visor necesita JavaScript para leer el archivo en su equipo.</p></noscript>
+
+<section class="tarjeta entrada" aria-labelledby="t-xml">
+<h2 id="t-xml">Abrir un comprobante</h2>
+<div id="soltar">
+<p>Arrastre aquí el archivo XML</p>
+<div class="botones">
+<input type="file" id="archivo" accept=".xml,text/xml,application/xml" hidden>
+<button type="button" id="elegir" class="principal">Elegir archivo<kbd aria-hidden="true">Alt+A</kbd></button>
+</div>
+</div>
+<div class="ejemplos">
+<p class="suave" id="t-ejemplos">¿No tiene un XML a la mano? Pruebe con datos inventados:</p>
+<div class="botones" role="group" aria-labelledby="t-ejemplos">
+<button type="button" data-ejemplo="factura">Factura autorizada</button>
+<button type="button" data-ejemplo="rechazada">No autorizada</button>
+<button type="button" data-ejemplo="retencion">Retención</button>
+<button type="button" data-ejemplo="cortado">Archivo dañado</button>
+</div>
+</div>
+</section>
+
+<p id="anuncio" role="status" class="suave" hidden></p>
+<section id="resultado" class="tarjeta" aria-label="Resultado" tabindex="-1" hidden></section>
+
+<section class="tarjeta entrada" aria-labelledby="t-numero">
+<h2 id="t-numero">Revisar una cédula, un RUC o una clave de acceso</h2>
+<label for="numero">Número</label>
+<input type="text" id="numero" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="60" aria-describedby="ayuda-numero">
+<p class="suave" id="ayuda-numero">10 dígitos para cédula, 13 para RUC y 49 para la clave de acceso.</p>
+<div id="resultado-numero" aria-live="polite"></div>
+</section>
+
+<p class="suave">Que un archivo diga "AUTORIZADO" no lo prueba: confirme la clave de acceso en el portal del SRI. Este visor no verifica la firma electrónica.</p>
+</main>
+
+<footer>
+<div class="ancho">
+<p>Herramienta libre de Roltov Group. No es un producto oficial del Servicio de Rentas Internas.</p>
+<a href="https://github.com/roltov/ecuador-sri/blob/main/docs/PRIVACIDAD.md" rel="noopener noreferrer">Privacidad</a>
+<a href="https://github.com/roltov/ecuador-sri/blob/main/SECURITY.md" rel="noopener noreferrer">Seguridad</a>
+<a href="https://github.com/roltov/ecuador-sri/issues" rel="noopener noreferrer">Reportar un problema</a>
+<a href="https://roltov.com" rel="noopener noreferrer">roltov.com</a>
+</div>
+</footer>
+<script>
+'use strict';
+const FICHA = 'SRI, Ficha técnica de comprobantes electrónicos esquema off-line, versión 2.34 (julio 2026)';
+const PRACTICA = 'Práctica común en validadores públicos; no se halló un documento oficial que la defina';
+const oficial = (descripcion, seccion) => ({ estado: 'oficial', descripcion, fuente: `${FICHA}, ${seccion}` });
+const noConfirmada = (descripcion, fuente = PRACTICA) => ({ estado: 'no_confirmada', descripcion, fuente });
+const REGLAS = {
+    'cedula.formato': noConfirmada('La cédula tiene 10 dígitos'),
+    'cedula.provincia': noConfirmada('Los dos primeros dígitos son 01 a 24, o 30'),
+    'cedula.tercer_digito': noConfirmada('El tercer dígito va de 0 a 5'),
+    'cedula.modulo10': noConfirmada('El décimo dígito es un verificador módulo 10'),
+    'ruc.longitud': oficial('El RUC tiene 13 dígitos', 'tabla 1'),
+    'ruc.provincia': noConfirmada('Los dos primeros dígitos son 01 a 24, o 30'),
+    'ruc.tercer_digito': noConfirmada('El tercer dígito es 0 a 5 (persona natural), 6 (entidad pública) o 9 (sociedad o extranjero)'),
+    'ruc.establecimiento': noConfirmada('Los tres últimos dígitos no son 000 y en el RUC principal son 001'),
+    'ruc.digito_verificador': noConfirmada('Verificador módulo 10 (persona natural) o módulo 11 (sociedad y entidad pública). Hay RUC emitidos que no lo cumplen, por eso nunca se rechaza por esto', 'Reportes de terceros que citan un comunicado del SRI de 2021 no localizado en sri.gob.ec'),
+    'identificacion.consumidor_final': oficial('El consumidor final se identifica con 9999999999999', 'tabla 6'),
+    'identificacion.tipo': oficial('Códigos de tipo de identificación: 04, 05, 06, 07 y 08', 'tabla 6'),
+    'clave.estructura': oficial('La clave de acceso tiene 49 dígitos en campos de ancho fijo', 'tabla 1'),
+    'clave.fecha': oficial('Empieza con la fecha de emisión en formato ddmmaaaa', 'tabla 1'),
+    'clave.tipo_comprobante': oficial('Tipos de comprobante: 01, 03, 04, 05, 06 y 07', 'tabla 3'),
+    'clave.ambiente': oficial('Ambiente 1 (pruebas) o 2 (producción)', 'tabla 4'),
+    'clave.tipo_emision': oficial('En el esquema off-line solo existe la emisión normal, código 1', 'tabla 2'),
+    'clave.modulo11': oficial('El último dígito es un verificador módulo 11 con pesos 2 a 7; 11 pasa a 0 y 10 pasa a 1', 'numeral 5.2'),
+    'xml.formato': oficial('El comprobante es un XML bien formado y en UTF-8; el signo & se escribe &amp;', 'tabla 7 y glosario'),
+    'xml.seguridad': { estado: 'no_confirmada', descripcion: 'Se rechaza DOCTYPE y se limita tamaño y profundidad', fuente: 'Decisión de seguridad de esta librería' },
+    'comprobante.estructura': oficial('Etiquetas obligatorias de cada tipo de comprobante', 'anexos 1, 3, 10 y 17'),
+    'comprobante.coherencia_clave': oficial('La clave de acceso debe coincidir con los datos del comprobante (error 58)', 'numeral 11'),
+    'comprobante.autorizacion': oficial('Solo un comprobante en estado AUTORIZADO tiene validez', 'numerales 5.11 y 5.12'),
+    'comprobante.totales': noConfirmada('La suma de los detalles coincide con el total sin impuestos', 'Control propio; el SRI devuelve el error 52 ante diferencias de cálculo, sin publicar la fórmula'),
+};
+const problema = (codigo, regla, mensaje) => ({ codigo, mensaje, regla });
+
+// Ficha técnica 2.34, tablas 3, 4, 6, 16, 17, 19 y 24.
+const TIPOS_COMPROBANTE = {
+    '01': 'factura',
+    '03': 'liquidacionCompra',
+    '04': 'notaCredito',
+    '05': 'notaDebito',
+    '06': 'guiaRemision',
+    '07': 'comprobanteRetencion',
+};
+const AMBIENTES = { '1': 'pruebas', '2': 'produccion' };
+const TIPOS_IDENTIFICACION = {
+    '04': 'RUC',
+    '05': 'Cédula',
+    '06': 'Pasaporte',
+    '07': 'Consumidor final',
+    '08': 'Identificación del exterior',
+};
+const IMPUESTOS = { '2': 'IVA', '3': 'ICE', '5': 'IRBPNR' };
+const TARIFAS_IVA = {
+    '0': '0%',
+    '2': '12%',
+    '3': '14%',
+    '4': '15%',
+    '5': '5%',
+    '6': 'No objeto de impuesto',
+    '7': 'Exento de IVA',
+    '8': 'IVA diferenciado',
+    '10': '13%',
+};
+const IMPUESTOS_RETENCION = { '1': 'Renta', '2': 'IVA', '6': 'ISD' };
+const FORMAS_PAGO = {
+    '01': 'Sin utilización del sistema financiero',
+    '15': 'Compensación de deudas',
+    '16': 'Tarjeta de débito',
+    '17': 'Dinero electrónico',
+    '18': 'Tarjeta prepago',
+    '19': 'Tarjeta de crédito',
+    '20': 'Otros con utilización del sistema financiero',
+    '21': 'Endoso de títulos',
+};
+
+const CONSUMIDOR_FINAL = '9999999999999';
+const mal = (errores, tipo) => ({ valido: false, tipo, errores: [errores], avisos: [] });
+const bien = (tipo, avisos = []) => ({ valido: true, tipo, errores: [], avisos });
+const provinciaValida = (numero) => {
+    const p = Number(numero.slice(0, 2));
+    return (p >= 1 && p <= 24) || p === 30;
+};
+function cumpleModulo10(numero) {
+    let suma = 0;
+    for (let i = 0; i < 9; i++) {
+        const producto = Number(numero[i]) * (i % 2 === 0 ? 2 : 1);
+        suma += producto > 9 ? producto - 9 : producto;
+    }
+    return (10 - (suma % 10)) % 10 === Number(numero[9]);
+}
+function cumpleModulo11(numero, pesos) {
+    const suma = pesos.reduce((total, peso, i) => total + Number(numero[i]) * peso, 0);
+    const verificador = (11 - (suma % 11)) % 11;
+    return verificador === Number(numero[pesos.length]);
+}
+function formato(numero, largo, nombre) {
+    const regla = nombre === 'CEDULA' ? 'cedula.formato' : 'ruc.longitud';
+    if (typeof numero !== 'string' || numero === '') {
+        return problema(`${nombre}_VACIO`, regla, 'No se recibió ningún número. Envíelo como texto para no perder el cero inicial.');
+    }
+    if (!/^\d+$/.test(numero)) {
+        return problema(`${nombre}_CARACTERES`, regla, 'Solo se admiten dígitos. Quite espacios, guiones o letras.');
+    }
+    if (numero.length !== largo) {
+        const pista = numero.length === largo - 1 ? ' Si vino de una hoja de cálculo, probablemente perdió el cero inicial.' : '';
+        return problema(`${nombre}_LONGITUD`, regla, `Debe tener ${largo} dígitos y tiene ${numero.length}.${pista}`);
+    }
+    return undefined;
+}
+function validarCedula(numero) {
+    const error = formato(numero, 10, 'CEDULA');
+    if (error)
+        return mal(error);
+    if (!provinciaValida(numero)) {
+        return mal(problema('CEDULA_PROVINCIA', 'cedula.provincia', `Los dos primeros dígitos (${numero.slice(0, 2)}) no son un código de provincia (01 a 24, o 30).`));
+    }
+    if (Number(numero[2]) > 5) {
+        return mal(problema('CEDULA_TERCER_DIGITO', 'cedula.tercer_digito', `El tercer dígito de una cédula va de 0 a 5 y este es ${numero[2]}.`));
+    }
+    if (!cumpleModulo10(numero)) {
+        return mal(problema('CEDULA_DIGITO_VERIFICADOR', 'cedula.modulo10', 'El dígito verificador no corresponde. Revise si hay un dígito mal escrito o dos intercambiados.'));
+    }
+    return bien('cedula');
+}
+function validarRuc(numero) {
+    const error = formato(numero, 13, 'RUC');
+    if (error)
+        return mal(error);
+    if (numero === CONSUMIDOR_FINAL) {
+        return mal(problema('RUC_ES_CONSUMIDOR_FINAL', 'identificacion.consumidor_final', '9999999999999 identifica al consumidor final; no es un RUC.'), 'consumidor_final');
+    }
+    if (!provinciaValida(numero)) {
+        return mal(problema('RUC_PROVINCIA', 'ruc.provincia', `Los dos primeros dígitos (${numero.slice(0, 2)}) no son un código de provincia (01 a 24, o 30).`));
+    }
+    const tercero = Number(numero[2]);
+    if (tercero === 7 || tercero === 8) {
+        return mal(problema('RUC_TERCER_DIGITO', 'ruc.tercer_digito', `Ningún tipo de RUC conocido tiene ${tercero} como tercer dígito.`));
+    }
+    const tipo = tercero === 9 ? 'ruc_sociedad' : tercero === 6 ? 'ruc_publico' : 'ruc_natural';
+    if (numero.endsWith('000')) {
+        return mal(problema('RUC_ESTABLECIMIENTO', 'ruc.establecimiento', 'Los tres últimos dígitos no pueden ser 000; el RUC principal termina en 001.'), tipo);
+    }
+    const avisos = [];
+    if (!numero.endsWith('001')) {
+        avisos.push(problema('RUC_NO_TERMINA_EN_001', 'ruc.establecimiento', 'El RUC principal termina en 001. Confirme este número en la consulta del SRI.'));
+    }
+    const cumple = tipo === 'ruc_natural'
+        ? cumpleModulo10(numero)
+        : tipo === 'ruc_publico'
+            ? cumpleModulo11(numero, [3, 2, 7, 6, 5, 4, 3, 2])
+            : cumpleModulo11(numero, [4, 3, 2, 7, 6, 5, 4, 3, 2]);
+    if (!cumple) {
+        avisos.push(problema('RUC_DIGITO_VERIFICADOR', 'ruc.digito_verificador', 'El dígito verificador no sigue el algoritmo tradicional. Puede ser un error de escritura o un RUC emitido sin esa regla: confírmelo en la consulta del SRI.'));
+    }
+    return bien(tipo, avisos);
+}
+/**
+ * Valida según el código de tipo de identificación de los comprobantes
+ * (04 RUC, 05 cédula, 06 pasaporte, 07 consumidor final, 08 exterior).
+ * Sin código, decide por la longitud.
+ */
+function validarIdentificacion(numero, codigoTipo) {
+    if (codigoTipo === undefined) {
+        if (numero === CONSUMIDOR_FINAL)
+            return bien('consumidor_final');
+        return typeof numero === 'string' && numero.length === 13 ? validarRuc(numero) : validarCedula(numero);
+    }
+    switch (codigoTipo) {
+        case '04':
+            return validarRuc(numero);
+        case '05':
+            return validarCedula(numero);
+        case '07':
+            return numero === CONSUMIDOR_FINAL
+                ? bien('consumidor_final')
+                : mal(problema('CONSUMIDOR_FINAL_NUMERO', 'identificacion.consumidor_final', 'Una venta a consumidor final lleva 9999999999999.'));
+        case '06':
+        case '08':
+            // Pasaporte e identificación del exterior no tienen formato definido.
+            return typeof numero === 'string' && numero.trim() !== ''
+                ? { valido: true, errores: [], avisos: [] }
+                : mal(problema('IDENTIFICACION_VACIA', 'identificacion.tipo', 'Falta el número de identificación.'));
+        default:
+            return mal(problema('TIPO_IDENTIFICACION', 'identificacion.tipo', `El código de tipo de identificación "${codigoTipo}" no existe (04, 05, 06, 07 u 08).`));
+    }
+}
+
+/** Módulo 11 del numeral 5.2 de la ficha técnica: pesos 2 a 7 desde la derecha. */
+function digitoModulo11(cadena) {
+    let suma = 0;
+    for (let i = 0; i < cadena.length; i++) {
+        suma += Number(cadena[cadena.length - 1 - i]) * (2 + (i % 6));
+    }
+    const resultado = 11 - (suma % 11);
+    return resultado === 11 ? 0 : resultado === 10 ? 1 : resultado;
+}
+function fechaReal(anio, mes, dia) {
+    const fecha = new Date(Date.UTC(anio, mes - 1, dia));
+    return fecha.getUTCFullYear() === anio && fecha.getUTCMonth() === mes - 1 && fecha.getUTCDate() === dia;
+}
+function validarClaveAcceso(clave) {
+    const rechazo = (error) => ({ valido: false, errores: [error], avisos: [] });
+    if (typeof clave !== 'string' || clave === '') {
+        return rechazo(problema('CLAVE_VACIA', 'clave.estructura', 'No se recibió la clave de acceso. Envíela como texto: como número pierde precisión.'));
+    }
+    if (!/^\d+$/.test(clave)) {
+        return rechazo(problema('CLAVE_CARACTERES', 'clave.estructura', 'La clave de acceso solo tiene dígitos. Quite espacios, saltos de línea o guiones.'));
+    }
+    if (clave.length !== 49) {
+        return rechazo(problema('CLAVE_LONGITUD', 'clave.estructura', `La clave de acceso tiene 49 dígitos y esta tiene ${clave.length}. Cópiela completa.`));
+    }
+    const dia = clave.slice(0, 2);
+    const mes = clave.slice(2, 4);
+    const anio = clave.slice(4, 8);
+    const partes = {
+        fechaEmision: `${anio}-${mes}-${dia}`,
+        tipoComprobante: clave.slice(8, 10),
+        ruc: clave.slice(10, 23),
+        ambiente: clave.slice(23, 24),
+        establecimiento: clave.slice(24, 27),
+        puntoEmision: clave.slice(27, 30),
+        secuencial: clave.slice(30, 39),
+        codigoNumerico: clave.slice(39, 47),
+        tipoEmision: clave.slice(47, 48),
+        digitoVerificador: clave.slice(48),
+    };
+    const errores = [];
+    const avisos = [];
+    if (!fechaReal(Number(anio), Number(mes), Number(dia))) {
+        errores.push(problema('CLAVE_FECHA', 'clave.fecha', `Los primeros ocho dígitos (${clave.slice(0, 8)}) no son una fecha real en formato día, mes y año.`));
+    }
+    if (!(partes.tipoComprobante in TIPOS_COMPROBANTE)) {
+        errores.push(problema('CLAVE_TIPO_COMPROBANTE', 'clave.tipo_comprobante', `"${partes.tipoComprobante}" no es un tipo de comprobante (posiciones 9 y 10).`));
+    }
+    if (!(partes.ambiente in AMBIENTES)) {
+        errores.push(problema('CLAVE_AMBIENTE', 'clave.ambiente', `El ambiente (posición 24) es 1 o 2, no ${partes.ambiente}.`));
+    }
+    if (partes.tipoEmision !== '1') {
+        avisos.push(problema('CLAVE_TIPO_EMISION', 'clave.tipo_emision', `El tipo de emisión es ${partes.tipoEmision}; hoy solo existe el 1. Puede ser un comprobante del esquema anterior.`));
+    }
+    const esperado = digitoModulo11(clave.slice(0, 48));
+    if (esperado !== Number(partes.digitoVerificador)) {
+        errores.push(problema('CLAVE_DIGITO_VERIFICADOR', 'clave.modulo11', 'El dígito verificador no corresponde a los otros 48. Hay al menos un dígito mal copiado.'));
+    }
+    const ruc = validarRuc(partes.ruc);
+    for (const p of [...ruc.errores, ...ruc.avisos]) {
+        avisos.push({ ...p, mensaje: `RUC del emisor dentro de la clave: ${p.mensaje}` });
+    }
+    return { valido: errores.length === 0, errores, avisos, partes };
+}
+/** Arma la clave de 49 dígitos. `secuencial` se completa con ceros a la izquierda. */
+function generarClaveAcceso(datos) {
+    const errores = [];
+    const exigir = (campo, valor, patron, ayuda) => {
+        if (!patron.test(valor))
+            errores.push(problema(`CLAVE_${campo}`, 'clave.estructura', ayuda));
+    };
+    const fecha = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datos.fechaEmision);
+    if (!fecha || !fechaReal(Number(fecha[1]), Number(fecha[2]), Number(fecha[3]))) {
+        errores.push(problema('CLAVE_FECHA', 'clave.fecha', 'fechaEmision debe ser una fecha real en formato AAAA-MM-DD.'));
+    }
+    const tipoEmision = datos.tipoEmision ?? '1';
+    if (!(datos.tipoComprobante in TIPOS_COMPROBANTE)) {
+        errores.push(problema('CLAVE_TIPO_COMPROBANTE', 'clave.tipo_comprobante', 'tipoComprobante debe ser 01, 03, 04, 05, 06 o 07.'));
+    }
+    if (!(datos.ambiente in AMBIENTES)) {
+        errores.push(problema('CLAVE_AMBIENTE', 'clave.ambiente', 'ambiente debe ser "1" (pruebas) o "2" (producción).'));
+    }
+    exigir('RUC', datos.ruc, /^\d{13}$/, 'ruc debe tener 13 dígitos.');
+    exigir('ESTABLECIMIENTO', datos.establecimiento, /^\d{3}$/, 'establecimiento debe tener 3 dígitos, por ejemplo "001".');
+    exigir('PUNTO_EMISION', datos.puntoEmision, /^\d{3}$/, 'puntoEmision debe tener 3 dígitos, por ejemplo "001".');
+    exigir('SECUENCIAL', datos.secuencial, /^\d{1,9}$/, 'secuencial debe tener de 1 a 9 dígitos.');
+    exigir('CODIGO_NUMERICO', datos.codigoNumerico, /^\d{8}$/, 'codigoNumerico debe tener 8 dígitos.');
+    exigir('TIPO_EMISION', tipoEmision, /^1$/, 'tipoEmision solo admite "1".');
+    if (errores.length > 0 || !fecha)
+        return { valido: false, errores };
+    const base = `${fecha[3]}${fecha[2]}${fecha[1]}` +
+        datos.tipoComprobante +
+        datos.ruc +
+        datos.ambiente +
+        datos.establecimiento +
+        datos.puntoEmision +
+        datos.secuencial.padStart(9, '0') +
+        datos.codigoNumerico +
+        tipoEmision;
+    return { valido: true, errores: [], claveAcceso: base + digitoModulo11(base) };
+}
+
+class ErrorXml extends Error {
+    codigo;
+    constructor(codigo, mensaje) {
+        super(mensaje);
+        this.codigo = codigo;
+    }
+}
+const MAXIMO_CARACTERES = 5_000_000;
+const MAXIMA_PROFUNDIDAD = 60;
+const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const sinPrefijo = (nombre) => nombre.slice(nombre.indexOf(':') + 1);
+function decodificar(texto) {
+    return texto.replace(/&([^&;]{0,10};)?/g, (todo, cuerpo) => {
+        const nombre = cuerpo?.slice(0, -1);
+        if (nombre !== undefined) {
+            if (Object.hasOwn(ENTIDADES, nombre))
+                return ENTIDADES[nombre];
+            const numerica = /^#(?:x([0-9a-fA-F]+)|(\d+))$/.exec(nombre);
+            if (numerica) {
+                const punto = numerica[1] ? parseInt(numerica[1], 16) : Number(numerica[2]);
+                if (punto <= 0x10ffff)
+                    return String.fromCodePoint(punto);
+            }
+        }
+        throw new ErrorXml('XML_AMPERSAND', `Hay un "&" sin escapar o una entidad desconocida ("${todo}"). El signo & se escribe &amp;.`);
+    });
+}
+function leerXml(entrada) {
+    if (typeof entrada !== 'string' || entrada.trim() === '') {
+        throw new ErrorXml('XML_VACIO', 'El archivo está vacío.');
+    }
+    if (entrada.length > MAXIMO_CARACTERES) {
+        throw new ErrorXml('XML_DEMASIADO_GRANDE', 'El archivo es demasiado grande para ser un comprobante (más de 5 millones de caracteres).');
+    }
+    const xml = entrada.charCodeAt(0) === 0xfeff ? entrada.slice(1) : entrada;
+    if (xml.trimStart()[0] !== '<') {
+        throw new ErrorXml('XML_NO_ES_XML', 'El archivo no es XML. Si es el PDF (RIDE), descargue el XML del comprobante.');
+    }
+    const pila = [];
+    let raiz;
+    let i = 0;
+    const saltarHasta = (cierre, desde) => {
+        const fin = xml.indexOf(cierre, desde);
+        if (fin < 0)
+            throw new ErrorXml('XML_INCOMPLETO', 'El archivo está cortado: falta el cierre de una sección. Descárguelo de nuevo.');
+        return fin;
+    };
+    const agregarTexto = (texto) => {
+        const actual = pila[pila.length - 1];
+        if (actual)
+            actual.texto += texto;
+        else if (texto.trim() !== '')
+            throw new ErrorXml('XML_MAL_FORMADO', 'Hay texto fuera del elemento principal.');
+    };
+    while (i < xml.length) {
+        if (xml[i] !== '<') {
+            const fin = xml.indexOf('<', i);
+            const hasta = fin < 0 ? xml.length : fin;
+            agregarTexto(decodificar(xml.slice(i, hasta)));
+            i = hasta;
+        }
+        else if (xml.startsWith('<!--', i)) {
+            i = saltarHasta('-->', i + 4) + 3;
+        }
+        else if (xml.startsWith('<![CDATA[', i)) {
+            const fin = saltarHasta(']]>', i + 9);
+            agregarTexto(xml.slice(i + 9, fin));
+            i = fin + 3;
+        }
+        else if (xml.startsWith('<?', i)) {
+            i = saltarHasta('?>', i + 2) + 2;
+        }
+        else if (xml.startsWith('<!', i)) {
+            throw new ErrorXml('XML_DOCTYPE', 'El XML declara un DOCTYPE, que un comprobante del SRI no usa y se rechaza por seguridad.');
+        }
+        else {
+            const etiqueta = /<(\/?)([^\s/>"'<=]+)((?:\s+[^\s/>"'<=]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/?)>/y;
+            etiqueta.lastIndex = i;
+            const m = etiqueta.exec(xml);
+            if (!m) {
+                const linea = xml.slice(0, i).split('\n').length;
+                throw new ErrorXml('XML_MAL_FORMADO', `Etiqueta mal escrita o cortada en la línea ${linea}.`);
+            }
+            i = etiqueta.lastIndex;
+            const [, cierra, nombre, textoAtributos, autocierre] = m;
+            if (cierra) {
+                const abierto = pila.pop();
+                if (!abierto || abierto.nombre !== sinPrefijo(nombre)) {
+                    throw new ErrorXml('XML_MAL_FORMADO', `La etiqueta de cierre </${nombre}> no corresponde a la que estaba abierta.`);
+                }
+                continue;
+            }
+            const nodo = { nombre: sinPrefijo(nombre), atributos: {}, hijos: [], texto: '' };
+            for (const a of textoAtributos.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+                const clave = a[1];
+                if (clave !== '__proto__')
+                    nodo.atributos[clave] = decodificar(a[2] ?? a[3] ?? '');
+            }
+            const padre = pila[pila.length - 1];
+            if (padre)
+                padre.hijos.push(nodo);
+            else if (raiz)
+                throw new ErrorXml('XML_MAL_FORMADO', 'Hay más de un elemento principal.');
+            else
+                raiz = nodo;
+            if (!autocierre) {
+                pila.push(nodo);
+                if (pila.length > MAXIMA_PROFUNDIDAD)
+                    throw new ErrorXml('XML_DEMASIADO_PROFUNDO', 'El XML tiene demasiados niveles para ser un comprobante.');
+            }
+        }
+    }
+    if (pila.length > 0 || !raiz) {
+        throw new ErrorXml('XML_INCOMPLETO', 'El archivo está cortado: quedaron etiquetas sin cerrar. Descárguelo de nuevo.');
+    }
+    return raiz;
+}
+
+const INFO = {
+    factura: 'infoFactura',
+    liquidacionCompra: 'infoLiquidacionCompra',
+    notaCredito: 'infoNotaCredito',
+    notaDebito: 'infoNotaDebito',
+    guiaRemision: 'infoGuiaRemision',
+    comprobanteRetencion: 'infoCompRetencion',
+};
+const hijo = (nodo, nombre) => nodo?.hijos.find((h) => h.nombre === nombre);
+const hijos = (nodo, nombre) => nodo?.hijos.filter((h) => h.nombre === nombre) ?? [];
+const lista = (nodo, contenedor, elemento) => hijos(hijo(nodo, contenedor), elemento);
+const texto = (nodo, nombre) => hijo(nodo, nombre)?.texto.trim() || undefined;
+function fechaIso(valor) {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor ?? '');
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined;
+}
+function aCentavos(valor) {
+    const m = /^(-?)(\d{1,13})(?:\.(\d+))?$/.exec(valor);
+    if (!m)
+        return undefined;
+    const decimales = (m[3] ?? '').padEnd(3, '0');
+    const centavos = Number(m[2]) * 100 + Number(decimales.slice(0, 2)) + (decimales[2] >= '5' ? 1 : 0);
+    return m[1] ? -centavos : centavos;
+}
+/** Extrae campos anotando los que faltan o no se pueden leer. */
+function lector(errores) {
+    const falta = (nombre) => errores.push(problema('COMPROBANTE_FALTA_CAMPO', 'comprobante.estructura', `Falta la etiqueta obligatoria <${nombre}> o está vacía.`));
+    const requerido = (nodo, nombre) => {
+        const valor = texto(nodo, nombre);
+        if (valor === undefined)
+            falta(nombre);
+        return valor ?? '';
+    };
+    const opcional = (nodo, nombre) => {
+        const valor = texto(nodo, nombre);
+        if (valor === undefined)
+            return undefined;
+        const centavos = aCentavos(valor);
+        if (centavos === undefined) {
+            errores.push(problema('COMPROBANTE_IMPORTE', 'comprobante.estructura', `<${nombre}> no es un número con punto decimal: "${valor.slice(0, 30)}".`));
+        }
+        return centavos;
+    };
+    const centavos = (nodo, nombre) => {
+        if (texto(nodo, nombre) === undefined)
+            falta(nombre);
+        return opcional(nodo, nombre) ?? 0;
+    };
+    return { requerido, centavos, opcional };
+}
+const impuesto = (n, l) => ({
+    codigo: l.requerido(n, 'codigo'),
+    codigoPorcentaje: l.requerido(n, 'codigoPorcentaje'),
+    tarifa: texto(n, 'tarifa'),
+    baseCentavos: l.centavos(n, 'baseImponible'),
+    valorCentavos: l.centavos(n, 'valor'),
+});
+const linea = (n, l, conPrecios) => ({
+    codigo: texto(n, 'codigoPrincipal') ?? texto(n, 'codigoInterno'),
+    codigoAuxiliar: texto(n, 'codigoAuxiliar') ?? texto(n, 'codigoAdicional'),
+    descripcion: l.requerido(n, 'descripcion'),
+    cantidad: l.requerido(n, 'cantidad'),
+    precioUnitario: conPrecios ? l.requerido(n, 'precioUnitario') : undefined,
+    descuentoCentavos: l.opcional(n, 'descuento'),
+    totalSinImpuestosCentavos: conPrecios ? l.centavos(n, 'precioTotalSinImpuesto') : undefined,
+    impuestos: lista(n, 'impuestos', 'impuesto').map((i) => impuesto(i, l)),
+});
+function retenciones(raiz, l) {
+    const retencion = (n, documento) => ({
+        impuesto: l.requerido(n, 'codigo'),
+        codigoRetencion: l.requerido(n, 'codigoRetencion'),
+        baseCentavos: l.centavos(n, 'baseImponible'),
+        porcentaje: l.requerido(n, 'porcentajeRetener'),
+        valorCentavos: l.centavos(n, 'valorRetenido'),
+        documento,
+    });
+    const documento = (n) => ({
+        tipo: texto(n, 'codDocSustento'),
+        numero: texto(n, 'numDocSustento'),
+        fecha: fechaIso(texto(n, 'fechaEmisionDocSustento')),
+    });
+    // Versión 1.0.0: <impuestos>. Versión 2.0.0: <docsSustento>.
+    return [
+        ...lista(raiz, 'impuestos', 'impuesto').map((n) => retencion(n, documento(n))),
+        ...lista(raiz, 'docsSustento', 'docSustento').flatMap((doc) => lista(doc, 'retenciones', 'retencion').map((n) => retencion(n, documento(doc)))),
+    ];
+}
+function interpretar(raiz, errores, avisos) {
+    const nombreTipo = raiz.nombre;
+    const tributaria = hijo(raiz, 'infoTributaria');
+    const info = hijo(raiz, INFO[nombreTipo]);
+    if (!tributaria || !info) {
+        errores.push(problema('COMPROBANTE_FALTA_CAMPO', 'comprobante.estructura', `Falta la sección <${tributaria ? INFO[nombreTipo] : 'infoTributaria'}>.`));
+        return undefined;
+    }
+    const l = lector(errores);
+    const tipo = l.requerido(tributaria, 'codDoc');
+    const claveAcceso = l.requerido(tributaria, 'claveAcceso');
+    const ruc = l.requerido(tributaria, 'ruc');
+    const establecimiento = l.requerido(tributaria, 'estab');
+    const puntoEmision = l.requerido(tributaria, 'ptoEmi');
+    const secuencial = l.requerido(tributaria, 'secuencial');
+    const codigoAmbiente = l.requerido(tributaria, 'ambiente');
+    if (tipo && TIPOS_COMPROBANTE[tipo] !== nombreTipo) {
+        errores.push(problema('COMPROBANTE_TIPO', 'comprobante.estructura', `El documento es <${nombreTipo}> pero <codDoc> dice "${tipo}".`));
+    }
+    const conPrecios = nombreTipo !== 'guiaRemision';
+    const fechaEmision = fechaIso(texto(info, 'fechaEmision'));
+    if (conPrecios && !fechaEmision) {
+        errores.push(problema('COMPROBANTE_FECHA', 'comprobante.estructura', '<fechaEmision> falta o no tiene el formato dd/mm/aaaa.'));
+    }
+    const comprobante = {
+        tipo,
+        nombreTipo,
+        version: raiz.atributos['version'] ?? raiz.atributos['versión'],
+        claveAcceso,
+        ambiente: AMBIENTES[codigoAmbiente] ?? 'pruebas',
+        numero: `${establecimiento}-${puntoEmision}-${secuencial}`,
+        fechaEmision,
+        emisor: {
+            ruc,
+            razonSocial: l.requerido(tributaria, 'razonSocial'),
+            nombreComercial: texto(tributaria, 'nombreComercial'),
+            direccionMatriz: texto(tributaria, 'dirMatriz'),
+            direccionEstablecimiento: texto(info, 'dirEstablecimiento'),
+            agenteRetencion: texto(tributaria, 'agenteRetencion'),
+            contribuyenteRimpe: texto(tributaria, 'contribuyenteRimpe'),
+        },
+        lineas: [],
+        pagos: [],
+        motivos: [],
+        retenciones: [],
+        infoAdicional: lista(raiz, 'infoAdicional', 'campoAdicional').map((c) => ({ nombre: c.atributos['nombre'] ?? '', valor: c.texto.trim() })),
+    };
+    if (codigoAmbiente && !(codigoAmbiente in AMBIENTES)) {
+        errores.push(problema('COMPROBANTE_AMBIENTE', 'clave.ambiente', `<ambiente> es 1 o 2, no "${codigoAmbiente}".`));
+    }
+    else if (codigoAmbiente === '1') {
+        avisos.push(problema('COMPROBANTE_AMBIENTE_PRUEBAS', 'clave.ambiente', 'Es un comprobante del ambiente de pruebas: no tiene validez tributaria.'));
+    }
+    const parte = (sufijo) => ({
+        tipoIdentificacion: l.requerido(info, `tipoIdentificacion${sufijo}`),
+        identificacion: l.requerido(info, `identificacion${sufijo}`),
+        razonSocial: l.requerido(info, `razonSocial${sufijo}`),
+        direccion: texto(info, `direccion${sufijo}`),
+    });
+    if (nombreTipo === 'factura' || nombreTipo === 'notaCredito' || nombreTipo === 'notaDebito') {
+        comprobante.receptor = parte('Comprador');
+    }
+    else if (nombreTipo === 'liquidacionCompra') {
+        comprobante.receptor = parte('Proveedor');
+    }
+    else if (nombreTipo === 'comprobanteRetencion') {
+        comprobante.receptor = parte('SujetoRetenido');
+        comprobante.periodoFiscal = texto(info, 'periodoFiscal');
+        comprobante.retenciones = retenciones(raiz, l);
+        if (comprobante.retenciones.length === 0) {
+            errores.push(problema('COMPROBANTE_FALTA_CAMPO', 'comprobante.estructura', 'La retención no tiene ningún impuesto retenido.'));
+        }
+    }
+    if (nombreTipo === 'guiaRemision') {
+        comprobante.guia = {
+            direccionPartida: l.requerido(info, 'dirPartida'),
+            transportista: {
+                tipoIdentificacion: texto(info, 'tipoIdentificacionTransportista'),
+                identificacion: l.requerido(info, 'rucTransportista'),
+                razonSocial: l.requerido(info, 'razonSocialTransportista'),
+            },
+            placa: l.requerido(info, 'placa'),
+            fechaInicio: fechaIso(texto(info, 'fechaIniTransporte')),
+            fechaFin: fechaIso(texto(info, 'fechaFinTransporte')),
+            destinatarios: lista(raiz, 'destinatarios', 'destinatario').map((d) => ({
+                identificacion: l.requerido(d, 'identificacionDestinatario'),
+                razonSocial: l.requerido(d, 'razonSocialDestinatario'),
+                direccion: texto(d, 'dirDestinatario'),
+                motivoTraslado: texto(d, 'motivoTraslado'),
+                documento: {
+                    tipo: texto(d, 'codDocSustento'),
+                    numero: texto(d, 'numDocSustento'),
+                    fecha: fechaIso(texto(d, 'fechaEmisionDocSustento')),
+                },
+                lineas: lista(d, 'detalles', 'detalle').map((n) => linea(n, l, false)),
+            })),
+        };
+        if (comprobante.guia.destinatarios.length === 0) {
+            errores.push(problema('COMPROBANTE_FALTA_CAMPO', 'comprobante.estructura', 'La guía no tiene destinatarios.'));
+        }
+        return comprobante;
+    }
+    comprobante.lineas = lista(raiz, 'detalles', 'detalle').map((n) => linea(n, l, true));
+    if ((nombreTipo === 'factura' || nombreTipo === 'liquidacionCompra' || nombreTipo === 'notaCredito') && comprobante.lineas.length === 0) {
+        errores.push(problema('COMPROBANTE_FALTA_CAMPO', 'comprobante.estructura', 'El comprobante no tiene detalles.'));
+    }
+    comprobante.pagos = lista(info, 'pagos', 'pago').map((p) => {
+        const formaPago = l.requerido(p, 'formaPago');
+        return {
+            formaPago,
+            descripcion: FORMAS_PAGO[formaPago],
+            totalCentavos: l.centavos(p, 'total'),
+            plazo: texto(p, 'plazo'),
+            unidadTiempo: texto(p, 'unidadTiempo'),
+        };
+    });
+    comprobante.motivos = lista(raiz, 'motivos', 'motivo').map((m) => ({ razon: l.requerido(m, 'razon'), valorCentavos: l.centavos(m, 'valor') }));
+    if (nombreTipo === 'notaCredito' || nombreTipo === 'notaDebito') {
+        comprobante.documentoModificado = {
+            tipo: l.requerido(info, 'codDocModificado'),
+            numero: l.requerido(info, 'numDocModificado'),
+            fecha: fechaIso(texto(info, 'fechaEmisionDocSustento')),
+        };
+        comprobante.motivoModificacion = texto(info, 'motivo');
+    }
+    if (nombreTipo !== 'comprobanteRetencion') {
+        const etiquetaTotal = nombreTipo === 'notaCredito' ? 'valorModificacion' : nombreTipo === 'notaDebito' ? 'valorTotal' : 'importeTotal';
+        const impuestos = nombreTipo === 'notaDebito' ? lista(info, 'impuestos', 'impuesto') : lista(info, 'totalConImpuestos', 'totalImpuesto');
+        comprobante.totales = {
+            sinImpuestosCentavos: l.opcional(info, 'totalSinImpuestos'),
+            descuentoCentavos: l.opcional(info, 'totalDescuento'),
+            propinaCentavos: l.opcional(info, 'propina'),
+            totalCentavos: l.centavos(info, etiquetaTotal),
+            moneda: texto(info, 'moneda'),
+            impuestos: impuestos.map((i) => impuesto(i, l)),
+        };
+        const declarado = comprobante.totales.sinImpuestosCentavos;
+        if (declarado !== undefined && comprobante.lineas.length > 0) {
+            const suma = comprobante.lineas.reduce((s, x) => s + (x.totalSinImpuestosCentavos ?? 0), 0);
+            if (Math.abs(suma - declarado) > comprobante.lineas.length) {
+                avisos.push(problema('COMPROBANTE_TOTALES', 'comprobante.totales', `Los detalles suman ${(suma / 100).toFixed(2)} y el total sin impuestos dice ${(declarado / 100).toFixed(2)}.`));
+            }
+        }
+    }
+    return comprobante;
+}
+function revisarClave(c, codigoAmbiente, errores, avisos) {
+    const clave = validarClaveAcceso(c.claveAcceso);
+    errores.push(...clave.errores);
+    avisos.push(...clave.avisos);
+    const p = clave.partes;
+    if (!p)
+        return;
+    const diferencias = [
+        ['RUC', c.emisor.ruc, p.ruc],
+        ['tipo de comprobante', c.tipo, p.tipoComprobante],
+        ['número', c.numero, `${p.establecimiento}-${p.puntoEmision}-${p.secuencial}`],
+        ['ambiente', codigoAmbiente, p.ambiente],
+        ['fecha de emisión', c.fechaEmision, p.fechaEmision],
+    ].filter(([, enXml, enClave]) => enXml && enXml !== enClave);
+    if (diferencias.length > 0) {
+        errores.push(problema('COMPROBANTE_CLAVE_NO_COINCIDE', 'comprobante.coherencia_clave', `La clave de acceso no coincide con el comprobante en: ${diferencias.map(([nombre]) => nombre).join(', ')}.`));
+    }
+}
+function buscar(nodo, nombre, encontrados = []) {
+    if (nodo.nombre === nombre)
+        encontrados.push(nodo);
+    else
+        for (const h of nodo.hijos)
+            buscar(h, nombre, encontrados);
+    return encontrados;
+}
+function leerAutorizacion(nodo) {
+    return {
+        estado: texto(nodo, 'estado') ?? '',
+        numero: texto(nodo, 'numeroAutorizacion'),
+        fecha: texto(nodo, 'fechaAutorizacion'),
+        ambiente: texto(nodo, 'ambiente'),
+        mensajes: lista(nodo, 'mensajes', 'mensaje').map((m) => ({
+            identificador: texto(m, 'identificador'),
+            mensaje: texto(m, 'mensaje') ?? '',
+            tipo: texto(m, 'tipo'),
+            informacionAdicional: texto(m, 'informacionAdicional'),
+        })),
+    };
+}
+/**
+ * Lee el XML de un comprobante: suelto, dentro de <autorizacion> (descarga del
+ * portal) o dentro de la respuesta SOAP del servicio de autorización.
+ * No verifica la firma electrónica ni consulta al SRI.
+ */
+function leerComprobante(xml) {
+    const errores = [];
+    const avisos = [];
+    const fin = (extra = {}) => ({ valido: errores.length === 0, errores, avisos, ...extra });
+    try {
+        let raiz = leerXml(xml);
+        let autorizacion;
+        if (!(raiz.nombre in INFO)) {
+            const autorizaciones = buscar(raiz, 'autorizacion');
+            const elegida = autorizaciones.find((a) => texto(a, 'estado') === 'AUTORIZADO') ?? autorizaciones[0];
+            const contenedor = hijo(elegida, 'comprobante');
+            if (!elegida || !contenedor) {
+                errores.push(problema('COMPROBANTE_NO_RECONOCIDO', 'comprobante.estructura', `El XML empieza con <${raiz.nombre}> y no contiene un comprobante del SRI.`));
+                return fin();
+            }
+            autorizacion = leerAutorizacion(elegida);
+            raiz = contenedor.hijos[0] ?? leerXml(contenedor.texto.trim());
+            if (!(raiz.nombre in INFO)) {
+                errores.push(problema('COMPROBANTE_NO_RECONOCIDO', 'comprobante.estructura', `<${raiz.nombre}> no es un tipo de comprobante conocido.`));
+                return fin({ autorizacion });
+            }
+        }
+        if (!autorizacion) {
+            avisos.push(problema('COMPROBANTE_SIN_AUTORIZACION', 'comprobante.autorizacion', 'El archivo no trae los datos de autorización. Consulte la clave de acceso en el SRI antes de darlo por válido.'));
+        }
+        else if (autorizacion.estado !== 'AUTORIZADO') {
+            const motivo = autorizacion.mensajes[0]?.mensaje;
+            errores.push(problema('COMPROBANTE_NO_AUTORIZADO', 'comprobante.autorizacion', `El SRI no lo autorizó (estado "${autorizacion.estado}")${motivo ? `: ${motivo}` : ''}.`));
+        }
+        const comprobante = interpretar(raiz, errores, avisos);
+        if (comprobante) {
+            if (comprobante.claveAcceso) {
+                revisarClave(comprobante, texto(hijo(raiz, 'infoTributaria'), 'ambiente'), errores, avisos);
+            }
+            const r = comprobante.receptor;
+            if (r?.tipoIdentificacion && r.identificacion) {
+                const id = validarIdentificacion(r.identificacion, r.tipoIdentificacion);
+                for (const p of [...id.errores, ...id.avisos])
+                    avisos.push({ ...p, mensaje: `Identificación del receptor: ${p.mensaje}` });
+            }
+        }
+        return fin({ comprobante, autorizacion });
+    }
+    catch (e) {
+        if (!(e instanceof ErrorXml))
+            throw e;
+        errores.push(problema(e.codigo, ['XML_DOCTYPE', 'XML_DEMASIADO_GRANDE', 'XML_DEMASIADO_PROFUNDO'].includes(e.codigo) ? 'xml.seguridad' : 'xml.formato', e.message));
+        return fin();
+    }
+}
+
+const EJEMPLOS = {"factura":"\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003cautorizacion>\n  \u003cestado>AUTORIZADO\u003c/estado>\n  \u003cnumeroAutorizacion>1501202601179000000100110010010000000011234567811\u003c/numeroAutorizacion>\n  \u003cfechaAutorizacion>2026-01-15T10:00:00-05:00\u003c/fechaAutorizacion>\n  \u003cambiente>PRUEBAS\u003c/ambiente>\n  \u003ccomprobante>\u003c![CDATA[\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003cfactura id=\"comprobante\" version=\"1.1.0\">\n  \u003cinfoTributaria>\n    \u003cambiente>1\u003c/ambiente>\n    \u003ctipoEmision>1\u003c/tipoEmision>\n    \u003crazonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA\u003c/razonSocial>\n    \u003cnombreComercial>TIENDA FICTICIA\u003c/nombreComercial>\n    \u003cruc>1790000001001\u003c/ruc>\n    \u003cclaveAcceso>1501202601179000000100110010010000000011234567811\u003c/claveAcceso>\n    \u003ccodDoc>01\u003c/codDoc>\n    \u003cestab>001\u003c/estab>\n    \u003cptoEmi>001\u003c/ptoEmi>\n    \u003csecuencial>000000001\u003c/secuencial>\n    \u003cdirMatriz>Calle Inventada 123\u003c/dirMatriz>\n  \u003c/infoTributaria>\n  \u003cinfoFactura>\n    \u003cfechaEmision>15/01/2026\u003c/fechaEmision>\n    \u003ctipoIdentificacionComprador>05\u003c/tipoIdentificacionComprador>\n    \u003crazonSocialComprador>CLIENTE FICTICIO\u003c/razonSocialComprador>\n    \u003cidentificacionComprador>1700000001\u003c/identificacionComprador>\n    \u003ctotalSinImpuestos>20.00\u003c/totalSinImpuestos>\n    \u003ctotalDescuento>0.00\u003c/totalDescuento>\n    \u003ctotalConImpuestos>\u003ctotalImpuesto>\u003ccodigo>2\u003c/codigo>\u003ccodigoPorcentaje>4\u003c/codigoPorcentaje>\u003cbaseImponible>20.00\u003c/baseImponible>\u003cvalor>3.00\u003c/valor>\u003c/totalImpuesto>\u003c/totalConImpuestos>\n    \u003cpropina>0.00\u003c/propina>\n    \u003cimporteTotal>23.00\u003c/importeTotal>\n    \u003cmoneda>DOLAR\u003c/moneda>\n    \u003cpagos>\u003cpago>\u003cformaPago>01\u003c/formaPago>\u003ctotal>23.00\u003c/total>\u003c/pago>\u003c/pagos>\n  \u003c/infoFactura>\n  \u003cdetalles>\n    \u003cdetalle>\n      \u003ccodigoPrincipal>P-001\u003c/codigoPrincipal>\n      \u003cdescripcion>Producto de ejemplo\u003c/descripcion>\n      \u003ccantidad>4.000000\u003c/cantidad>\n      \u003cprecioUnitario>5.000000\u003c/precioUnitario>\n      \u003cdescuento>0.00\u003c/descuento>\n      \u003cprecioTotalSinImpuesto>20.00\u003c/precioTotalSinImpuesto>\n      \u003cimpuestos>\u003cimpuesto>\u003ccodigo>2\u003c/codigo>\u003ccodigoPorcentaje>4\u003c/codigoPorcentaje>\u003ctarifa>15\u003c/tarifa>\u003cbaseImponible>20.00\u003c/baseImponible>\u003cvalor>3.00\u003c/valor>\u003c/impuesto>\u003c/impuestos>\n    \u003c/detalle>\n  \u003c/detalles>\n  \u003cinfoAdicional>\n    \u003ccampoAdicional nombre=\"Email\">cliente@ejemplo.invalid\u003c/campoAdicional>\n  \u003c/infoAdicional>\n\u003c/factura>\n]]>\u003c/comprobante>\n  \n\u003c/autorizacion>\n","rechazada":"\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003cautorizacion>\n  \u003cestado>NO AUTORIZADO\u003c/estado>\n  \u003cnumeroAutorizacion>1501202601179000000100110010010000000011234567811\u003c/numeroAutorizacion>\n  \u003cfechaAutorizacion>2026-01-15T10:00:00-05:00\u003c/fechaAutorizacion>\n  \u003cambiente>PRUEBAS\u003c/ambiente>\n  \u003ccomprobante>\u003c![CDATA[\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003cfactura id=\"comprobante\" version=\"1.1.0\">\n  \u003cinfoTributaria>\n    \u003cambiente>1\u003c/ambiente>\n    \u003ctipoEmision>1\u003c/tipoEmision>\n    \u003crazonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA\u003c/razonSocial>\n    \u003cnombreComercial>TIENDA FICTICIA\u003c/nombreComercial>\n    \u003cruc>1790000001001\u003c/ruc>\n    \u003cclaveAcceso>1501202601179000000100110010010000000011234567811\u003c/claveAcceso>\n    \u003ccodDoc>01\u003c/codDoc>\n    \u003cestab>001\u003c/estab>\n    \u003cptoEmi>001\u003c/ptoEmi>\n    \u003csecuencial>000000001\u003c/secuencial>\n    \u003cdirMatriz>Calle Inventada 123\u003c/dirMatriz>\n  \u003c/infoTributaria>\n  \u003cinfoFactura>\n    \u003cfechaEmision>15/01/2026\u003c/fechaEmision>\n    \u003ctipoIdentificacionComprador>05\u003c/tipoIdentificacionComprador>\n    \u003crazonSocialComprador>CLIENTE FICTICIO\u003c/razonSocialComprador>\n    \u003cidentificacionComprador>1700000001\u003c/identificacionComprador>\n    \u003ctotalSinImpuestos>20.00\u003c/totalSinImpuestos>\n    \u003ctotalDescuento>0.00\u003c/totalDescuento>\n    \u003ctotalConImpuestos>\u003ctotalImpuesto>\u003ccodigo>2\u003c/codigo>\u003ccodigoPorcentaje>4\u003c/codigoPorcentaje>\u003cbaseImponible>20.00\u003c/baseImponible>\u003cvalor>3.00\u003c/valor>\u003c/totalImpuesto>\u003c/totalConImpuestos>\n    \u003cpropina>0.00\u003c/propina>\n    \u003cimporteTotal>23.00\u003c/importeTotal>\n    \u003cmoneda>DOLAR\u003c/moneda>\n    \u003cpagos>\u003cpago>\u003cformaPago>01\u003c/formaPago>\u003ctotal>23.00\u003c/total>\u003c/pago>\u003c/pagos>\n  \u003c/infoFactura>\n  \u003cdetalles>\n    \u003cdetalle>\n      \u003ccodigoPrincipal>P-001\u003c/codigoPrincipal>\n      \u003cdescripcion>Producto de ejemplo\u003c/descripcion>\n      \u003ccantidad>4.000000\u003c/cantidad>\n      \u003cprecioUnitario>5.000000\u003c/precioUnitario>\n      \u003cdescuento>0.00\u003c/descuento>\n      \u003cprecioTotalSinImpuesto>20.00\u003c/precioTotalSinImpuesto>\n      \u003cimpuestos>\u003cimpuesto>\u003ccodigo>2\u003c/codigo>\u003ccodigoPorcentaje>4\u003c/codigoPorcentaje>\u003ctarifa>15\u003c/tarifa>\u003cbaseImponible>20.00\u003c/baseImponible>\u003cvalor>3.00\u003c/valor>\u003c/impuesto>\u003c/impuestos>\n    \u003c/detalle>\n  \u003c/detalles>\n  \u003cinfoAdicional>\n    \u003ccampoAdicional nombre=\"Email\">cliente@ejemplo.invalid\u003c/campoAdicional>\n  \u003c/infoAdicional>\n\u003c/factura>\n]]>\u003c/comprobante>\n  \u003cmensajes>\u003cmensaje>\u003cidentificador>46\u003c/identificador>\u003cmensaje>RUC no existe\u003c/mensaje>\u003ctipo>ERROR\u003c/tipo>\u003c/mensaje>\u003c/mensajes>\n\u003c/autorizacion>\n","retencion":"\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003ccomprobanteRetencion id=\"comprobante\" version=\"2.0.0\">\n  \u003cinfoTributaria>\n    \u003cambiente>1\u003c/ambiente>\n    \u003ctipoEmision>1\u003c/tipoEmision>\n    \u003crazonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA\u003c/razonSocial>\n    \u003cnombreComercial>TIENDA FICTICIA\u003c/nombreComercial>\n    \u003cruc>1790000001001\u003c/ruc>\n    \u003cclaveAcceso>1501202607179000000100110010010000000071234567812\u003c/claveAcceso>\n    \u003ccodDoc>07\u003c/codDoc>\n    \u003cestab>001\u003c/estab>\n    \u003cptoEmi>001\u003c/ptoEmi>\n    \u003csecuencial>000000007\u003c/secuencial>\n    \u003cdirMatriz>Calle Inventada 123\u003c/dirMatriz>\n  \u003c/infoTributaria>\n  \u003cinfoCompRetencion>\n    \u003cfechaEmision>15/01/2026\u003c/fechaEmision>\n    \u003ctipoIdentificacionSujetoRetenido>04\u003c/tipoIdentificacionSujetoRetenido>\n    \u003crazonSocialSujetoRetenido>PROVEEDOR FICTICIO S.A.\u003c/razonSocialSujetoRetenido>\n    \u003cidentificacionSujetoRetenido>1790000001001\u003c/identificacionSujetoRetenido>\n    \u003cperiodoFiscal>01/2026\u003c/periodoFiscal>\n  \u003c/infoCompRetencion>\n  \u003cdocsSustento>\u003cdocSustento>\n    \u003ccodSustento>01\u003c/codSustento>\u003ccodDocSustento>01\u003c/codDocSustento>\u003cnumDocSustento>001001000000001\u003c/numDocSustento>\u003cfechaEmisionDocSustento>15/01/2026\u003c/fechaEmisionDocSustento>\n    \u003cretenciones>\u003cretencion>\u003ccodigo>2\u003c/codigo>\u003ccodigoRetencion>1\u003c/codigoRetencion>\u003cbaseImponible>15.00\u003c/baseImponible>\u003cporcentajeRetener>30\u003c/porcentajeRetener>\u003cvalorRetenido>4.50\u003c/valorRetenido>\u003c/retencion>\u003c/retenciones>\n  \u003c/docSustento>\u003c/docsSustento>\n\u003c/comprobanteRetencion>\n","cortado":"\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003cfactura id=\"comprobante\" version=\"1.1.0\">\n  \u003cinfoTributaria>\n    \u003cambiente>1\u003c/ambiente>\n    \u003ctipoEmision>1\u003c/tipoEmision>\n    \u003crazonSocial>EMPRESA FICTICIA DE PRUEBA &amp; CIA\u003c/razonSocial>\n    \u003cnombreComercial>TIENDA FICTICIA\u003c/nombreComercial>\n    \u003cruc>1790000001001\u003c/ruc>\n    \u003cclaveAcceso>1501202601179000000100110010010000000011234567811\u003c/claveAcceso>\n    \u003ccodDoc>01\u003c/codDoc>\n    \u003cestab>001\u003c/estab>\n    \u003cptoEmi>001\u003c/ptoEmi>\n    \u003csecuencial>000000001\u003c/secuencial>\n    \u003cdirMatriz>Calle Inventada 123\u003c/dirMatriz>\n  \u003c/infoTributaria>\n  \u003cinfoFactura>\n    \u003cfechaEmision>15/01/2026\u003c/fechaEmision>\n    \u003ctipoIdentificacionComprador>05\u003c/tipoIdentificacionComprador>\n    \u003crazonSocialComprador>CLIENTE FICTICIO\u003c/razonSocialComprador>\n    \u003cidentificacionComprador>1700000001\u003c/identificacionComprador>\n    \u003ctotalSinImpuestos>20.00\u003c/totalSinImpuestos>\n    \u003ctotalDescuento>0.00\u003c/totalDescuento>\n    \u003ctotalConImpuestos>\u003ctotalImpuesto>\u003ccodigo>2"};
+// Interfaz del visor. Todo texto que viene de un archivo se escribe con textContent.
+const $ = (id) => document.getElementById(id);
+
+function el(etiqueta, texto, clase) {
+  const nodo = document.createElement(etiqueta);
+  if (texto !== undefined) nodo.textContent = texto;
+  if (clase) nodo.className = clase;
+  return nodo;
+}
+
+const dinero = (centavos) => (centavos === undefined ? '' : (centavos / 100).toFixed(2));
+
+// Quita los ceros sobrantes de los decimales, dejando al menos `minimo`.
+function numero(texto, minimo = 0) {
+  if (texto === undefined) return '';
+  const [entero, decimales = ''] = texto.split('.');
+  const resto = decimales.replace(/0+$/, '').padEnd(minimo, '0');
+  return resto ? `${entero}.${resto}` : entero;
+}
+
+function problemas(titulo, lista, clase) {
+  if (lista.length === 0) return [];
+  const ul = el('ul', undefined, 'problemas');
+  for (const p of lista) {
+    const li = el('li', p.mensaje);
+    if (REGLAS[p.regla].estado !== 'oficial') li.append(el('span', ' (regla sin fuente oficial)', 'suave'));
+    ul.append(li);
+  }
+  return [el('h3', titulo, clase), ul];
+}
+
+function conClase(clase, nodo) {
+  nodo.className = clase;
+  return nodo;
+}
+
+function datos(pares) {
+  const dl = el('dl');
+  for (const [nombre, valor] of pares) {
+    if (valor) dl.append(el('dt', nombre), el('dd', valor));
+  }
+  return dl;
+}
+
+function tabla(titulo, columnas, filas) {
+  if (filas.length === 0) return [];
+  const t = el('table');
+  const cabecera = t.createTHead().insertRow();
+  for (const [nombre, numerica] of columnas) cabecera.append(el('th', nombre, numerica ? 'num' : ''));
+  const cuerpo = t.createTBody();
+  for (const fila of filas) {
+    const tr = cuerpo.insertRow();
+    fila.forEach((celda, i) => tr.append(el('td', celda ?? '', columnas[i][1] ? 'num' : '')));
+  }
+  const marco = el('div', undefined, 'tabla');
+  // Alcanzable con teclado cuando hay desplazamiento horizontal.
+  marco.tabIndex = 0;
+  marco.setAttribute('role', 'region');
+  marco.setAttribute('aria-label', titulo);
+  marco.append(t);
+  return [el('h3', titulo), marco];
+}
+
+const NOMBRES = {
+  factura: 'Factura',
+  liquidacionCompra: 'Liquidación de compra',
+  notaCredito: 'Nota de crédito',
+  notaDebito: 'Nota de débito',
+  guiaRemision: 'Guía de remisión',
+  comprobanteRetencion: 'Comprobante de retención',
+};
+
+function detalle(c, autorizacion) {
+  const t = c.totales;
+  return [
+    el('h2', `${NOMBRES[c.nombreTipo]} ${c.numero}`),
+    datos([
+      ['Emisor', c.emisor.razonSocial],
+      ['RUC', c.emisor.ruc],
+      ['Receptor', c.receptor?.razonSocial],
+      ['Identificación', c.receptor?.identificacion],
+      ['Fecha', c.fechaEmision],
+      ['Ambiente', c.ambiente === 'produccion' ? 'Producción' : 'Pruebas'],
+      ['Estado', autorizacion?.estado],
+      ['Modifica', c.documentoModificado?.numero],
+      ['Placa', c.guia?.placa],
+      ['Clave de acceso', c.claveAcceso],
+    ]),
+    ...tabla(
+      'Detalle',
+      [['Descripción'], ['Cantidad', true], ['Precio', true], ['Total', true]],
+      c.lineas.map((l) => [l.descripcion, numero(l.cantidad), numero(l.precioUnitario, 2), dinero(l.totalSinImpuestosCentavos)]),
+    ),
+    ...tabla('Motivos', [['Razón'], ['Valor', true]], c.motivos.map((m) => [m.razon, dinero(m.valorCentavos)])),
+    ...tabla(
+      'Retenciones',
+      [['Impuesto'], ['Código'], ['Base', true], ['%', true], ['Valor', true]],
+      c.retenciones.map((r) => [IMPUESTOS_RETENCION[r.impuesto] ?? r.impuesto, r.codigoRetencion, dinero(r.baseCentavos), r.porcentaje, dinero(r.valorCentavos)]),
+    ),
+    ...(c.guia?.destinatarios ?? []).flatMap((d) =>
+      tabla(`Para ${d.razonSocial}`, [['Descripción'], ['Cantidad', true]], d.lineas.map((l) => [l.descripcion, numero(l.cantidad)])),
+    ),
+    ...(t
+      ? [
+          el('h3', 'Totales'),
+          conClase('total', datos([
+            ['Sin impuestos', dinero(t.sinImpuestosCentavos)],
+            ...t.impuestos.map((i) => [`${IMPUESTOS[i.codigo] ?? i.codigo} ${i.codigo === '2' ? (TARIFAS_IVA[i.codigoPorcentaje] ?? '') : ''}`, dinero(i.valorCentavos)]),
+            ['Propina', t.propinaCentavos ? dinero(t.propinaCentavos) : ''],
+            ['Total', dinero(t.totalCentavos)],
+          ])),
+        ]
+      : []),
+  ];
+}
+
+function pintar(...nodos) {
+  const salida = $('resultado');
+  salida.replaceChildren(...nodos);
+  salida.hidden = false;
+  $('anuncio').textContent = salida.querySelector('.estado')?.textContent ?? '';
+  salida.focus({ preventScroll: true });
+  salida.scrollIntoView({ block: 'start' });
+}
+
+const estadoLinea = (texto, clase) => el('p', texto, `estado ${clase}`);
+
+function mostrar(xml) {
+  const r = leerComprobante(xml);
+  const [texto, clase] = !r.valido
+    ? ['No dé por bueno este archivo', 'mal']
+    : r.avisos.length
+      ? ['Se leyó, con avisos', 'ojo']
+      : ['Se leyó sin problemas', 'bien'];
+  pintar(
+    estadoLinea(texto, clase),
+    ...problemas('Errores', r.errores, 'mal'),
+    ...problemas('Avisos', r.avisos, 'ojo'),
+    ...(r.comprobante ? detalle(r.comprobante, r.autorizacion) : []),
+  );
+}
+
+async function abrir(archivo) {
+  if (!archivo) return;
+  if (archivo.size > MAXIMO_CARACTERES) {
+    pintar(estadoLinea('El archivo es demasiado grande para ser un comprobante.', 'mal'));
+    return;
+  }
+  try {
+    mostrar(await archivo.text());
+  } catch {
+    pintar(estadoLinea('No se pudo abrir el archivo. Vuelva a elegirlo.', 'mal'));
+  }
+}
+
+const zona = $('soltar');
+// Sin esto, soltar fuera de la zona abre el archivo en el navegador.
+for (const tipo of ['dragover', 'drop']) document.addEventListener(tipo, (e) => e.preventDefault());
+zona.addEventListener('dragover', () => zona.classList.add('encima'));
+zona.addEventListener('dragleave', () => zona.classList.remove('encima'));
+zona.addEventListener('drop', (e) => {
+  zona.classList.remove('encima');
+  abrir(e.dataTransfer.files[0]);
+});
+$('elegir').addEventListener('click', () => $('archivo').click());
+$('archivo').addEventListener('change', (e) => {
+  abrir(e.target.files[0]);
+  e.target.value = '';
+});
+document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.code === 'KeyA') {
+    e.preventDefault();
+    $('archivo').click();
+  }
+});
+for (const boton of document.querySelectorAll('[data-ejemplo]')) {
+  boton.addEventListener('click', () => mostrar(EJEMPLOS[boton.dataset.ejemplo]));
+}
+
+$('numero').addEventListener('input', (e) => {
+  const numero = e.target.value.trim();
+  const salida = $('resultado-numero');
+  if (numero === '') return salida.replaceChildren();
+  const esClave = numero.length > 13;
+  const r = esClave ? validarClaveAcceso(numero) : validarIdentificacion(numero);
+  const tipos = { cedula: 'Cédula', ruc_natural: 'RUC de persona natural', ruc_publico: 'RUC de entidad pública', ruc_sociedad: 'RUC de sociedad', consumidor_final: 'Consumidor final' };
+  const nombre = esClave ? 'Clave de acceso' : (tipos[r.tipo] ?? 'Número');
+  salida.replaceChildren(
+    el('p', `${nombre}: ${r.valido ? 'formato correcto' : 'no es válido'}`, `estado ${r.valido ? 'bien' : 'mal'}`),
+    ...problemas('Errores', r.errores, 'mal'),
+    ...problemas('Avisos', r.avisos, 'ojo'),
+    ...(esClave && r.partes
+      ? [datos([['Fecha', r.partes.fechaEmision], ['Tipo', NOMBRES[TIPOS_COMPROBANTE[r.partes.tipoComprobante]]], ['RUC emisor', r.partes.ruc], ['Número', `${r.partes.establecimiento}-${r.partes.puntoEmision}-${r.partes.secuencial}`]])]
+      : []),
+    el('p', 'Que el formato sea correcto no significa que exista.', 'suave'),
+  );
+});
+</script>
+</body>
+</html>

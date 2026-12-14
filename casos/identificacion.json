@@ -1,0 +1,263 @@
+[
+  {
+    "id": "cedula-valida",
+    "funcion": "cedula",
+    "entrada": "1700000001",
+    "valido": true,
+    "tipo": "cedula",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "cedula-exterior-30",
+    "funcion": "cedula",
+    "entrada": "3000000004",
+    "valido": true,
+    "tipo": "cedula",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "cedula-sin-cero",
+    "funcion": "cedula",
+    "entrada": "900000000",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CEDULA_LONGITUD"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "cedula-vacia",
+    "funcion": "cedula",
+    "entrada": "",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CEDULA_VACIO"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "cedula-con-guion",
+    "funcion": "cedula",
+    "entrada": "170000000-1",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CEDULA_CARACTERES"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "cedula-provincia-25",
+    "funcion": "cedula",
+    "entrada": "2500000000",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CEDULA_PROVINCIA"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "cedula-tercer-digito",
+    "funcion": "cedula",
+    "entrada": "1760000000",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CEDULA_TERCER_DIGITO"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "cedula-verificador",
+    "funcion": "cedula",
+    "entrada": "1700000002",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CEDULA_DIGITO_VERIFICADOR"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "ruc-natural",
+    "funcion": "ruc",
+    "entrada": "1700000001001",
+    "valido": true,
+    "tipo": "ruc_natural",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "ruc-publico",
+    "funcion": "ruc",
+    "entrada": "1760000070001",
+    "valido": true,
+    "tipo": "ruc_publico",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "ruc-sociedad",
+    "funcion": "ruc",
+    "entrada": "1790000001001",
+    "valido": true,
+    "tipo": "ruc_sociedad",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "ruc-sociedad-sin-modulo11",
+    "funcion": "ruc",
+    "entrada": "1790000002001",
+    "valido": true,
+    "tipo": "ruc_sociedad",
+    "errores": [],
+    "avisos": [
+      "RUC_DIGITO_VERIFICADOR"
+    ]
+  },
+  {
+    "id": "ruc-natural-verificador",
+    "funcion": "ruc",
+    "entrada": "1700000002001",
+    "valido": true,
+    "tipo": "ruc_natural",
+    "errores": [],
+    "avisos": [
+      "RUC_DIGITO_VERIFICADOR"
+    ]
+  },
+  {
+    "id": "ruc-establecimiento-002",
+    "funcion": "ruc",
+    "entrada": "1790000001002",
+    "valido": true,
+    "tipo": "ruc_sociedad",
+    "errores": [],
+    "avisos": [
+      "RUC_NO_TERMINA_EN_001"
+    ]
+  },
+  {
+    "id": "ruc-establecimiento-000",
+    "funcion": "ruc",
+    "entrada": "1790000001000",
+    "valido": false,
+    "tipo": "ruc_sociedad",
+    "errores": [
+      "RUC_ESTABLECIMIENTO"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "ruc-tercer-digito-7",
+    "funcion": "ruc",
+    "entrada": "1770000000001",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "RUC_TERCER_DIGITO"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "ruc-provincia-00",
+    "funcion": "ruc",
+    "entrada": "0090000000001",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "RUC_PROVINCIA"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "ruc-corto",
+    "funcion": "ruc",
+    "entrada": "790000001001",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "RUC_LONGITUD"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "ruc-es-consumidor-final",
+    "funcion": "ruc",
+    "entrada": "9999999999999",
+    "valido": false,
+    "tipo": "consumidor_final",
+    "errores": [
+      "RUC_ES_CONSUMIDOR_FINAL"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "consumidor-final",
+    "funcion": "identificacion",
+    "codigoTipo": "07",
+    "entrada": "9999999999999",
+    "valido": true,
+    "tipo": "consumidor_final",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "consumidor-final-mal",
+    "funcion": "identificacion",
+    "codigoTipo": "07",
+    "entrada": "1700000001",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "CONSUMIDOR_FINAL_NUMERO"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "pasaporte",
+    "funcion": "identificacion",
+    "codigoTipo": "06",
+    "entrada": "AB123456",
+    "valido": true,
+    "tipo": null,
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "tipo-inexistente",
+    "funcion": "identificacion",
+    "codigoTipo": "99",
+    "entrada": "1700000001",
+    "valido": false,
+    "tipo": null,
+    "errores": [
+      "TIPO_IDENTIFICACION"
+    ],
+    "avisos": []
+  },
+  {
+    "id": "sin-tipo-cedula",
+    "funcion": "identificacion",
+    "entrada": "1700000001",
+    "valido": true,
+    "tipo": "cedula",
+    "errores": [],
+    "avisos": []
+  },
+  {
+    "id": "sin-tipo-ruc",
+    "funcion": "identificacion",
+    "entrada": "1790000001001",
+    "valido": true,
+    "tipo": "ruc_sociedad",
+    "errores": [],
+    "avisos": []
+  }
+]
