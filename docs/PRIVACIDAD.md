@@ -4,6 +4,7 @@ Referencia: Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP)
 
 ## El visor y la librería
 - Los archivos y números que se abren o escriben se procesan **en su equipo**. No se envían, guardan ni registran.
+- El Excel se genera en su navegador. Si lo descarga, el archivo queda en el lugar que elija en su equipo.
 - Sin cookies, sin almacenamiento del navegador, sin analítica, sin fuentes ni recursos de terceros.
 - El visor declara una política de contenido (CSP) que le impide hacer conexiones de red.
 - No se consulta a quién pertenece ningún número.

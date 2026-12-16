@@ -38,13 +38,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test \"test/*.test.ts\"",
+    "test": "node --test \"test/*.test.ts\" \"test/*.test.js\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "demo": "npm run build && node scripts/demo.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "fflate": "0.8.4",
     "typescript": "^7.0.2"
   }
 }

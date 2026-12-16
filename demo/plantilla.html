@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__HASH_JS__'; style-src '__HASH_CSS__'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Abra un XML del SRI o revise una cédula, un RUC o una clave de acceso. Todo ocurre en su navegador, sin subir nada.">
+<meta name="description" content="Abra varios XML del SRI, detecte duplicados y errores y exporte a Excel. Todo ocurre en su navegador, sin subir archivos.">
 <meta name="color-scheme" content="light dark">
 <title>Visor de comprobantes del SRI | Roltov Group</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2309090B'/%3E%3Crect x='12' y='14' width='26' height='10' rx='3' fill='%239E2A2B'/%3E%3Crect x='20' y='28' width='32' height='10' rx='3' fill='%239E2A2B'/%3E%3Crect x='12' y='42' width='18' height='10' rx='3' fill='%23FAFAFA'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   --fondo: #f6f4f1; --superficie: #ffffff; --superficie-2: #efece8; --borde: #dedad5; --borde-fuerte: #807a74;
   --texto: #3b3734; --fuerte: #121011; --apagado: #645e59; --enlace: #8a2223;
   --bien: #14703a; --bien-fondo: #e0f3e7; --ojo: #6f4a00; --ojo-fondo: #fff2cc; --mal: #a11d1d; --mal-fondo: #fbe5e5;
-  --foco: #b86a00; --r: 10px;
+  --foco: #9e2a2b; --r: 2px;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
@@ -53,7 +53,7 @@ header a { color: #fafafa; display: inline-flex; align-items: center; min-height
 .portada h1 { color: #fff; font-size: clamp(2.1rem, 7.5vw, 4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: 1rem; text-wrap: balance; }
 .portada p { max-width: 36rem; font-size: 1.1rem; }
 .sellos { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
-.sellos li { border: 1px solid rgb(255 255 255 / 0.55); border-radius: 999px; padding: 0.2rem 0.8rem; font: 600 0.8rem/1.6 var(--mono); }
+.sellos li { border: 1px solid rgb(255 255 255 / 0.55); border-radius: var(--r); padding: 0.2rem 0.8rem; font: 600 0.8rem/1.6 var(--mono); }
 .ladrillos { height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18'%3E%3Cg fill='%239E2A2B'%3E%3Crect width='44' height='8' rx='2'/%3E%3Crect x='76' width='20' height='8' rx='2'/%3E%3Crect x='18' y='10' width='54' height='8' rx='2'/%3E%3C/g%3E%3Cg fill='%234C0519'%3E%3Crect x='48' width='24' height='8' rx='2'/%3E%3Crect x='76' y='10' width='20' height='8' rx='2'/%3E%3Crect y='10' width='14' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E") repeat-x; }
 
 main { padding: 1.25rem 0 2.5rem; }
@@ -66,6 +66,7 @@ button { cursor: pointer; font-weight: 600; }
 button:hover { background: var(--superficie-2); }
 button.principal { background: var(--carmesi); border-color: var(--carmesi); color: #fff; }
 button.principal:hover { background: var(--vino); border-color: var(--vino); }
+button:disabled { opacity: 0.75; cursor: wait; }
 input[type=text] { width: 100%; margin-top: 0.25rem; font-family: var(--mono); background: var(--superficie-2); }
 label { font-weight: 600; color: var(--fuerte); }
 kbd { font: 600 0.72rem var(--mono); border: 1px solid currentColor; border-radius: 4px; padding: 0 0.3rem; margin-left: 0.4rem; }
@@ -89,6 +90,10 @@ table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
 th { color: var(--fuerte); }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.archivo-detalle { text-align: left; text-decoration: underline; overflow-wrap: anywhere; max-width: 16rem; }
+.detalle-lote { border-top: 1px solid var(--borde); margin-top: 1rem; padding-top: 1rem; overflow-wrap: anywhere; }
+#resultado { overflow-wrap: anywhere; }
+#anuncio:empty { position: absolute; }
 .total dd:last-of-type { font-size: 1.35rem; font-weight: 800; }
 #resultado-numero:not(:empty) { margin-top: 0.9rem; }
 
@@ -113,7 +118,7 @@ Roltov Group
 <div class="portada">
 <div class="ancho">
 <h1>Sus comprobantes del SRI, legibles.</h1>
-<p>Abra un XML y vea quién emitió, qué compró y cuánto pagó. Si algo está mal, le decimos por qué.</p>
+<p>Revise sus XML, encuentre duplicados y errores, y descargue los resultados en Excel.</p>
 <ul class="sellos">
 <li>Sin subir archivos</li>
 <li>Sin registro</li>
@@ -128,13 +133,14 @@ Roltov Group
 <noscript><p class="tarjeta">Este visor necesita JavaScript para leer el archivo en su equipo.</p></noscript>
 
 <section class="tarjeta entrada" aria-labelledby="t-xml">
-<h2 id="t-xml">Abrir un comprobante</h2>
+<h2 id="t-xml">Abrir comprobantes</h2>
 <div id="soltar">
-<p>Arrastre aquí el archivo XML</p>
+<p>Arrastre aquí sus archivos XML</p>
 <div class="botones">
-<input type="file" id="archivo" accept=".xml,text/xml,application/xml" hidden>
-<button type="button" id="elegir" class="principal">Elegir archivo<kbd aria-hidden="true">Alt+A</kbd></button>
+<input type="file" id="archivo" accept=".xml,text/xml,application/xml" multiple hidden>
+<button type="button" id="elegir" class="principal">Elegir archivos<kbd aria-hidden="true">Alt+A</kbd></button>
 </div>
+<p class="suave">Hasta 200 archivos o 50 MB por lote, con un máximo de 5 MB por XML. Cada selección abre un lote nuevo.</p>
 </div>
 <div class="ejemplos">
 <p class="suave" id="t-ejemplos">¿No tiene un XML a la mano? Pruebe con datos inventados:</p>
@@ -147,8 +153,8 @@ Roltov Group
 </div>
 </section>
 
-<p id="anuncio" role="status" class="suave" hidden></p>
-<section id="resultado" class="tarjeta" aria-label="Resultado" tabindex="-1" hidden></section>
+<p id="anuncio" role="status" class="suave"></p>
+<section id="resultado" class="tarjeta" aria-label="Resultado" aria-describedby="estado-resultado" tabindex="-1" hidden></section>
 
 <section class="tarjeta entrada" aria-labelledby="t-numero">
 <h2 id="t-numero">Revisar una cédula, un RUC o una clave de acceso</h2>

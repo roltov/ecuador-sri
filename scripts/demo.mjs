@@ -2,13 +2,16 @@
 // Requiere `npm run build` antes.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname } from 'node:path';
 
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const sinModulos = (codigo) => codigo.replace(/^import .*;\n/gm, '').replace(/^export /gm, '');
 
 // En orden de dependencia.
 const modulos = ['reglas', 'catalogos', 'identificacion', 'clave-acceso', 'xml', 'comprobante'];
 const libreria = modulos
-  .map((m) => leer(`dist/${m}.js`).replace(/^import .*;\n/gm, '').replace(/^export /gm, ''))
+  .map((m) => sinModulos(leer(`dist/${m}.js`)))
   .join('\n');
 
 const ejemplos = {
@@ -19,7 +22,11 @@ const ejemplos = {
 };
 const textos = Object.fromEntries(Object.entries(ejemplos).map(([id, nombre]) => [id, leer(`casos/xml/${nombre}.xml`)]));
 const ejemplo = `const EJEMPLOS = ${JSON.stringify(textos).replaceAll('<', '\\u003c')};`;
-const js = `\n'use strict';\n${libreria}\n${ejemplo}\n${leer('demo/app.js')}`;
+const fflate = dirname(createRequire(import.meta.url).resolve('fflate/package.json'));
+const zip = readFileSync(`${fflate}/umd/index.js`, 'utf8').replaceAll('\r\n', '\n');
+const licencia = readFileSync(`${fflate}/LICENSE`, 'utf8').replaceAll('\r\n', '\n');
+const visor = ['lote', 'excel', 'app'].map((m) => sinModulos(leer(`demo/${m}.js`))).join('\n');
+const js = `\n'use strict';\n/* fflate\n${licencia}*/\n${zip}\nconst { zipSync, strToU8 } = globalThis.fflate;\n${libreria}\n${ejemplo}\n${visor}\n`;
 if (/<\/script/i.test(js)) throw new Error('El código contiene </script');
 
 const hash = (texto) => `sha256-${createHash('sha256').update(texto).digest('base64')}`;

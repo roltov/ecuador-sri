@@ -23,7 +23,7 @@ function problemas(titulo, lista, clase) {
   const ul = el('ul', undefined, 'problemas');
   for (const p of lista) {
     const li = el('li', p.mensaje);
-    if (REGLAS[p.regla].estado !== 'oficial') li.append(el('span', ' (regla sin fuente oficial)', 'suave'));
+    if (p.regla && REGLAS[p.regla].estado !== 'oficial') li.append(el('span', ' (regla sin fuente oficial)', 'suave'));
     ul.append(li);
   }
   return [el('h3', titulo, clase), ul];
@@ -50,7 +50,11 @@ function tabla(titulo, columnas, filas) {
   const cuerpo = t.createTBody();
   for (const fila of filas) {
     const tr = cuerpo.insertRow();
-    fila.forEach((celda, i) => tr.append(el('td', celda ?? '', columnas[i][1] ? 'num' : '')));
+    fila.forEach((celda, i) => {
+      const td = el('td', celda instanceof Node ? undefined : (celda ?? ''), columnas[i][1] ? 'num' : '');
+      if (celda instanceof Node) td.append(celda);
+      tr.append(td);
+    });
   }
   const marco = el('div', undefined, 'tabla');
   // Alcanzable con teclado cuando hay desplazamiento horizontal.
@@ -117,39 +121,114 @@ function detalle(c, autorizacion) {
 function pintar(...nodos) {
   const salida = $('resultado');
   salida.replaceChildren(...nodos);
+  const estado = salida.querySelector('.estado');
+  if (estado) estado.id = 'estado-resultado';
   salida.hidden = false;
-  $('anuncio').textContent = salida.querySelector('.estado')?.textContent ?? '';
+  $('anuncio').textContent = '';
   salida.focus({ preventScroll: true });
   salida.scrollIntoView({ block: 'start' });
 }
 
 const estadoLinea = (texto, clase) => el('p', texto, `estado ${clase}`);
 
-function mostrar(xml) {
-  const r = leerComprobante(xml);
+function detalleLectura(r) {
   const [texto, clase] = !r.valido
     ? ['No dé por bueno este archivo', 'mal']
     : r.avisos.length
       ? ['Se leyó, con avisos', 'ojo']
       : ['Se leyó sin problemas', 'bien'];
-  pintar(
+  return [
     estadoLinea(texto, clase),
     ...problemas('Errores', r.errores, 'mal'),
     ...problemas('Avisos', r.avisos, 'ojo'),
     ...(r.comprobante ? detalle(r.comprobante, r.autorizacion) : []),
-  );
+  ];
 }
 
-async function abrir(archivo) {
-  if (!archivo) return;
-  if (archivo.size > MAXIMO_CARACTERES) {
-    pintar(estadoLinea('El archivo es demasiado grande para ser un comprobante.', 'mal'));
+function descargarExcel(filas) {
+  const url = URL.createObjectURL(generarExcel(filas, NOMBRES));
+  const enlace = el('a');
+  enlace.href = url;
+  enlace.download = 'comprobantes-sri.xlsx';
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function mostrarLote(filas) {
+  const incluidos = filas.filter(({ lectura, duplicadoDe }) => lectura.valido && duplicadoDe === undefined).length;
+  const duplicados = filas.filter(({ duplicadoDe }) => duplicadoDe !== undefined).length;
+  const errores = filas.filter(({ lectura }) => !lectura.valido).length;
+  const avisos = filas.filter(({ lectura }) => lectura.valido && lectura.avisos.length).length;
+  const resumen = `${filas.length} en el lote · ${incluidos} para Excel · ${duplicados} ${duplicados === 1 ? 'duplicado' : 'duplicados'} · ${errores} con errores · ${avisos} con avisos`;
+  const panel = el('section', undefined, 'detalle-lote');
+  panel.tabIndex = -1;
+  panel.setAttribute('aria-label', 'Detalle del archivo');
+  panel.hidden = true;
+  const revisar = (fila) => {
+    const nodos = [el('p', fila.nombre, 'suave'), ...detalleLectura(fila.lectura)];
+    if (fila.duplicadoDe !== undefined) nodos.unshift(estadoLinea(`Clave repetida. Se conserva la lectura de «${fila.duplicadoDe}».`, 'ojo'));
+    panel.replaceChildren(...nodos);
+    panel.hidden = false;
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'start' });
+  };
+  const contenido = filas.map((fila) => {
+    const { lectura, nombre, duplicadoDe } = fila;
+    const c = lectura.comprobante;
+    const estados = [];
+    if (duplicadoDe !== undefined) estados.push('Duplicado');
+    if (!lectura.valido) estados.push('Error');
+    if (lectura.valido && lectura.avisos.length) estados.push('Con avisos');
+    const boton = el('button', nombre, 'archivo-detalle');
+    boton.type = 'button';
+    boton.addEventListener('click', () => revisar(fila));
+    return [boton, c?.fechaEmision, c && NOMBRES[c.nombreTipo], c?.emisor.razonSocial, dinero(c?.totales?.totalCentavos), estados.join(' · ') || 'Leído'];
+  });
+  const exportar = el('button', 'Descargar Excel', 'principal');
+  exportar.type = 'button';
+  exportar.addEventListener('click', () => {
+    try {
+      descargarExcel(filas);
+    } catch {
+      $('anuncio').textContent = 'No se pudo generar el Excel. Intente con un lote más pequeño.';
+    }
+  });
+  pintar(
+    el('h2', 'Resultado del lote'),
+    estadoLinea(resumen, errores || duplicados || avisos ? 'ojo' : 'bien'),
+    el('p', 'Seleccione un archivo para ver su detalle. Excel incluye los comprobantes leídos y una hoja con las incidencias.', 'suave'),
+    exportar,
+    ...tabla('Archivos procesados', [['Archivo'], ['Fecha'], ['Tipo'], ['Emisor'], ['Total', true], ['Lectura']], contenido),
+    panel,
+  );
+  if (filas.length === 1) {
+    panel.replaceChildren(...detalleLectura(filas[0].lectura));
+    panel.hidden = false;
+  }
+}
+
+let leyendo = false;
+async function abrir(archivos) {
+  if (!archivos.length || leyendo) return;
+  const limite = limiteLote(archivos);
+  if (limite) {
+    pintar(estadoLinea(limite, 'mal'));
     return;
   }
+  leyendo = true;
+  $('elegir').disabled = true;
+  $('resultado').hidden = true;
+  $('resultado').replaceChildren();
+  $('anuncio').textContent = `Leyendo ${archivos.length} archivos…`;
   try {
-    mostrar(await archivo.text());
+    mostrarLote(await leerLote(archivos));
   } catch {
-    pintar(estadoLinea('No se pudo abrir el archivo. Vuelva a elegirlo.', 'mal'));
+    pintar(estadoLinea('No se pudo leer el lote. Vuelva a elegir los archivos.', 'mal'));
+  } finally {
+    leyendo = false;
+    $('elegir').disabled = false;
   }
 }
 
@@ -160,21 +239,23 @@ zona.addEventListener('dragover', () => zona.classList.add('encima'));
 zona.addEventListener('dragleave', () => zona.classList.remove('encima'));
 zona.addEventListener('drop', (e) => {
   zona.classList.remove('encima');
-  abrir(e.dataTransfer.files[0]);
+  abrir(Array.from(e.dataTransfer.files));
 });
 $('elegir').addEventListener('click', () => $('archivo').click());
 $('archivo').addEventListener('change', (e) => {
-  abrir(e.target.files[0]);
+  abrir(Array.from(e.target.files));
   e.target.value = '';
 });
 document.addEventListener('keydown', (e) => {
   if (e.altKey && e.code === 'KeyA') {
     e.preventDefault();
-    $('archivo').click();
+    if (!leyendo) $('archivo').click();
   }
 });
 for (const boton of document.querySelectorAll('[data-ejemplo]')) {
-  boton.addEventListener('click', () => mostrar(EJEMPLOS[boton.dataset.ejemplo]));
+  boton.addEventListener('click', () => {
+    if (!leyendo) pintar(...detalleLectura(leerComprobante(EJEMPLOS[boton.dataset.ejemplo])));
+  });
 }
 
 $('numero').addEventListener('input', (e) => {

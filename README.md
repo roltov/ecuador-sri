@@ -8,6 +8,11 @@ con errores que explican la causa. TypeScript, sin dependencias en ejecución.
 
 **[Probar el visor en línea](https://roltov.github.io/ecuador-sri/)** · funciona en su navegador y no sube nada.
 
+Puede abrir un lote de hasta 200 XML y descargar un archivo `.xlsx` con los comprobantes leídos y sus incidencias.
+El visor detecta claves de acceso repetidas y conserva la lectura válida que incluye autorización cuando está disponible.
+Los duplicados y archivos con errores quedan en la hoja de incidencias. La exportación también funciona al abrir
+`demo/index.html` sin conexión.
+
 > Proyecto de Roltov Group. No es un producto oficial del Servicio de Rentas Internas.
 
 ## Qué hace
